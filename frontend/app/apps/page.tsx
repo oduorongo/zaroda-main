@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const BRAND = { navy: '#0f1f45', gold: '#d4af37', orange: '#f5820a' };
 const LINK = 'https://zarodaschool.com/apps';
@@ -38,6 +38,58 @@ function ShareButton() {
   );
 }
 
+/** Always-visible install: the browser's own prompt when it offers one, otherwise plain steps. */
+function InstallButton() {
+  const [prompt, setPrompt] = useState<any>(null);
+  const [installed, setInstalled] = useState(false);
+  const [help, setHelp] = useState<string | null>(null);
+
+  useEffect(() => {
+    const w = window as any;
+    if (window.matchMedia('(display-mode: standalone)').matches || w.navigator.standalone) return setInstalled(true);
+    const pick = () => setPrompt(w.__zarodaInstall ?? null);
+    pick();
+    const done = () => setInstalled(true);
+    window.addEventListener('zaroda-installable', pick);
+    window.addEventListener('appinstalled', done);
+    return () => {
+      window.removeEventListener('zaroda-installable', pick);
+      window.removeEventListener('appinstalled', done);
+    };
+  }, []);
+
+  if (installed) return null;
+
+  const install = async () => {
+    if (prompt) {
+      (window as any).__zarodaInstall = null;
+      setPrompt(null);
+      try {
+        prompt.prompt();
+        await prompt.userChoice;
+      } catch {}
+      return;
+    }
+    const ua = navigator.userAgent;
+    setHelp(
+      /iphone|ipad|ipod/i.test(ua)
+        ? 'On iPhone: open this page in Safari, tap the Share icon, then "Add to Home Screen".'
+        : /FBAN|FBAV|Instagram|WhatsApp/i.test(ua)
+          ? 'Tap ⋯ and choose "Open in Chrome", then tap Install app again.'
+          : 'Open the browser menu (⋮) and choose "Install app" or "Add to Home screen". If you do not see it, the app is already installed: look for ZARODA on your home screen.',
+    );
+  };
+
+  return (
+    <div className="mt-3">
+      <button type="button" onClick={install} className="block w-full rounded-xl border-2 p-3 text-center font-semibold no-underline" style={{ borderColor: BRAND.gold, color: BRAND.gold }}>
+        Install the app
+      </button>
+      {help && <p className="mt-2 rounded-lg bg-white/10 p-3 text-sm text-white">{help}</p>}
+    </div>
+  );
+}
+
 /** Where the installed ZARODA School app opens: every ZARODA school app, and the sign-in. */
 export default function SchoolAppsPage() {
   return (
@@ -61,6 +113,7 @@ export default function SchoolAppsPage() {
         <a href="/auth/login" className="mt-5 block rounded-xl p-4 text-center text-lg font-semibold text-white no-underline" style={{ background: BRAND.orange }}>
           Sign in to my school
         </a>
+        <InstallButton />
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {APPS.map((a) => (
             <a key={a.name} href={a.href} className="block rounded-xl border border-white/10 bg-white p-5 text-slate-900 no-underline shadow-lg hover:border-[#d4af37]">

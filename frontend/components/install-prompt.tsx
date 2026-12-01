@@ -1,5 +1,5 @@
 'use client';
-// Prompts a visitor to install ZARODA SMS as an app (PWA). Registers the service
+// Prompts a visitor to install ZARODA for schools as an app (PWA). Registers the service
 // worker (required before Chrome/Edge/Android will ever fire beforeinstallprompt),
 // then shows a small dismissible banner — either the native "Install" button on
 // Chromium browsers, or manual Add-to-Home-Screen steps on iOS Safari, which has
@@ -40,10 +40,13 @@ export default function InstallPrompt() {
   }, []);
 
   useEffect(() => {
-    if (isStandalone() || wasDismissedRecently()) return;
+    if (isStandalone()) return;
 
     const onBeforeInstall = (e: any) => {
       e.preventDefault();
+      (window as any).__zarodaInstall = e;
+      window.dispatchEvent(new Event('zaroda-installable'));
+      if (wasDismissedRecently()) return;
       setDeferredPrompt(e);
       setVisible(true);
     };
@@ -51,7 +54,7 @@ export default function InstallPrompt() {
 
     // iOS Safari never fires beforeinstallprompt — show manual instructions instead,
     // but only once the visitor is a bit into the app, not on their very first load.
-    if (isIos()) {
+    if (isIos() && !wasDismissedRecently()) {
       const t = setTimeout(() => { setShowIosHint(true); setVisible(true); }, 15000);
       return () => { clearTimeout(t); window.removeEventListener('beforeinstallprompt', onBeforeInstall); };
     }
@@ -65,6 +68,7 @@ export default function InstallPrompt() {
 
   const install = async () => {
     if (!deferredPrompt) return;
+    (window as any).__zarodaInstall = null;
     deferredPrompt.prompt();
     await deferredPrompt.userChoice;
     setDeferredPrompt(null);
@@ -79,7 +83,7 @@ export default function InstallPrompt() {
         {showIosHint ? <Share size={18} className="text-[#d4af37]"/> : <Download size={18} className="text-[#d4af37]"/>}
       </div>
       <div className="flex-1 min-w-0">
-        <p className="font-bold text-sm">Install ZARODA SMS</p>
+        <p className="font-bold text-sm">Install ZARODA for schools</p>
         {showIosHint ? (
           <p className="text-xs text-white/70 mt-0.5">Tap the Share icon, then "Add to Home Screen" — for one-tap access, offline-friendly loading, and no browser bar.</p>
         ) : (
