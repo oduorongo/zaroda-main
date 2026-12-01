@@ -1,8 +1,9 @@
 {
-  "name": "ZARODA School Management System",
-  "short_name": "ZARODA SMS",
-  "description": "AI-powered CBC/CBE school management for Kenyan schools — academics, finance, communication, and Professional Records.",
-  "start_url": "/",
+  "id": "/",
+  "name": "ZARODA for schools",
+  "short_name": "ZARODA Schools",
+  "description": "Every ZARODA school app in one place: School management, Sports, KSEF and Books.",
+  "start_url": "/apps",
   "scope": "/",
   "display": "standalone",
   "background_color": "#0f1c38",
