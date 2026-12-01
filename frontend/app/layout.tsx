@@ -7,6 +7,7 @@ import '@/styles/globals.css';
 import { Toaster } from 'react-hot-toast';
 import InstallPrompt from '@/components/install-prompt';
 import PoweredByRibbon from '@/components/powered-by-ribbon';
+import { WebAnalytics } from '@/components/web-analytics';
 
 const inter = Inter({ subsets: ['latin'], display: 'swap' });
 
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <PoweredByRibbon />
         </div>
         <InstallPrompt />
+        <WebAnalytics tokens={process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN} />
         <Toaster
           position="top-right"
           toastOptions={{
