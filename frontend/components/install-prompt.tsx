@@ -1,5 +1,5 @@
 'use client';
-// Prompts a visitor to install ZARODA for schools as an app (PWA). Registers the service
+// Prompts a visitor to install ZARODA SCHOOL as an app (PWA). Registers the service
 // worker (required before Chrome/Edge/Android will ever fire beforeinstallprompt),
 // then shows a small dismissible banner — either the native "Install" button on
 // Chromium browsers, or manual Add-to-Home-Screen steps on iOS Safari, which has
@@ -83,11 +83,11 @@ export default function InstallPrompt() {
         {showIosHint ? <Share size={18} className="text-[#d4af37]"/> : <Download size={18} className="text-[#d4af37]"/>}
       </div>
       <div className="flex-1 min-w-0">
-        <p className="font-bold text-sm">Install ZARODA for schools</p>
+        <p className="font-bold text-sm">Install ZARODA SCHOOL</p>
         {showIosHint ? (
           <p className="text-xs text-white/70 mt-0.5">Tap the Share icon, then "Add to Home Screen" — for one-tap access, offline-friendly loading, and no browser bar.</p>
         ) : (
-          <p className="text-xs text-white/70 mt-0.5">Add it to your home screen for one-tap access, like a native app.</p>
+          <p className="text-xs text-white/70 mt-0.5">School, Sports, KSEF and Books in one app on your home screen.</p>
         )}
         {!showIosHint && (
           <button onClick={install} className="mt-2 text-xs font-bold bg-[#d4af37] text-[#0f1c38] px-3 py-1.5 rounded-lg">
