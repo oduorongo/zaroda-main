@@ -6,7 +6,7 @@ import { useTheme } from '@/lib/hooks/useTheme';
 
 const BRAND = { navy: '#0f1f45', gold: '#d4af37', orange: '#f5820a' };
 const LINK = 'https://zarodaschool.com/apps';
-const SHARE_TEXT = 'ZARODA for schools: School, Sports, KSEF and Books in one place.';
+const SHARE_TEXT = 'ZARODA SCHOOL: School, Sports, KSEF and Books in one place.';
 
 const APPS = [
   { name: 'School', what: 'School management: learners, CBC marks and report cards, fees with M-Pesa, timetables, AI professional records and parents.', href: '/auth/login', open: 'Open School' },
@@ -21,7 +21,7 @@ function ShareButton() {
   const share = async () => {
     if (navigator.share) {
       try {
-        await navigator.share({ title: 'ZARODA for schools', text: SHARE_TEXT, url: LINK });
+        await navigator.share({ title: 'ZARODA SCHOOL', text: SHARE_TEXT, url: LINK });
       } catch {}
       return;
     }
@@ -118,7 +118,7 @@ export default function SchoolAppsPage() {
         </div>
       </header>
       <main className="mx-auto max-w-4xl px-4 py-8">
-        <h1 className={`text-2xl font-bold ${text}`}>ZARODA for schools</h1>
+        <h1 className={`text-2xl font-bold ${text}`}>ZARODA SCHOOL</h1>
         <p className={`mt-1 text-sm ${soft}`}>School management, games, the science fair and school accounts. Pick an app to open it.</p>
         <a href="/auth/login" className="mt-5 block rounded-xl p-4 text-center text-lg font-semibold text-white no-underline" style={{ background: BRAND.orange }}>
           Sign in to my school

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph:   { siteName: 'ZARODA School', type: 'website', url: 'https://zarodaschool.com' },
   manifest:    '/manifest.json',
   icons:       { icon: '/favicon.ico', apple: '/apple-touch-icon.png' },
-  appleWebApp: { capable: true, statusBarStyle: 'black-translucent', title: 'ZARODA SMS' },
+  appleWebApp: { capable: true, statusBarStyle: 'black-translucent', title: 'ZARODA SCHOOL' },
 };
 
 export const viewport: Viewport = {

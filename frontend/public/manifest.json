@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "ZARODA for schools",
-  "short_name": "ZARODA Schools",
+  "name": "ZARODA SCHOOL",
+  "short_name": "ZARODA SCHOOL",
   "description": "Every ZARODA school app in one place: School management, Sports, KSEF and Books.",
   "start_url": "/apps",
   "scope": "/",
