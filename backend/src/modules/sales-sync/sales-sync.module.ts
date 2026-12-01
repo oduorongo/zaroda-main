@@ -1,8 +1,9 @@
 // ============================================================
 // ZARODA SALES TEAMS + ZARODA'S BOOKS — report schools and their payments to the POS
 // Every 30 minutes the ZARODA POS API is sent:
-//  - schools that signed up with a team member's link or marketer phone/email
-//    (tenants.sales_agent_ref) and their successful subscription payments, so the member is paid commission;
+//  - every school (not individual teacher accounts) with the team member it signed up with, if any
+//    (tenants.sales_agent_ref, empty = a self sign-up, which the POS credits to the member chosen for those) and
+//    their successful subscription payments, so the member is paid commission;
 //  - every school's successful subscription payment (receipts), so it is posted to ZARODA's own books;
 //  - every teacher's paid Professional Records wallet top-up by M-Pesa (not referral bonuses), to /sales-sync/income,
 //    so it is posted to ZARODA's books as professional records income.
@@ -42,15 +43,15 @@ export class SalesSyncService {
       };
 
       const schools = await this.ds.query(
-        `SELECT id::text AS id, name, created_at AS "signedUpAt", COALESCE(status, 'trial') <> 'suspended' AS active, sales_agent_ref AS "agentRef"
+        `SELECT id::text AS id, name, created_at AS "signedUpAt", COALESCE(status, 'trial') <> 'suspended' AS active, COALESCE(sales_agent_ref, '') AS "agentRef"
            FROM tenants
-          WHERE sales_agent_ref IS NOT NULL AND COALESCE(account_type, 'school') <> 'individual'`,
+          WHERE COALESCE(account_type, 'school') <> 'individual'`,
       );
       if (schools.length) {
         const payments = await this.ds.query(
           `SELECT p.id::text AS id, p.tenant_id::text AS "schoolId", p.amount::float AS "amountKes", p.paid_at AS "paidAt"
              FROM subscription_payments p JOIN tenants t ON t.id = p.tenant_id
-            WHERE t.sales_agent_ref IS NOT NULL AND p.status = 'success' AND p.paid_at IS NOT NULL
+            WHERE COALESCE(t.account_type, 'school') <> 'individual' AND p.status = 'success' AND p.paid_at IS NOT NULL
               AND COALESCE(p.is_test, false) = false AND p.amount > 0`,
         ).catch(() => []);
         const unmatched: string[] = [];
