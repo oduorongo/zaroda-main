@@ -120,7 +120,7 @@ export default function SchoolAppsPage() {
       <main className="mx-auto max-w-4xl px-4 py-8">
         <h1 className={`text-2xl font-bold ${text}`}>ZARODA SCHOOL</h1>
         <p className={`mt-1 text-sm ${soft}`}>School management, games, the science fair and school accounts. Pick an app to open it.</p>
-        <a href="/auth/login" className="mt-5 block rounded-xl p-4 text-center text-lg font-semibold text-white no-underline" style={{ background: BRAND.orange }}>
+        <a href="/auth/login" className="mt-5 block rounded-xl p-4 text-center text-lg font-semibold no-underline" style={{ background: BRAND.gold, color: BRAND.navy }}>
           Sign in to my school
         </a>
         <InstallButton dark={dark} />
@@ -135,7 +135,7 @@ export default function SchoolAppsPage() {
                 ZARODA <span style={{ color: BRAND.gold }}>{a.name}</span>
               </p>
               <p className={`mt-1 text-sm ${dark ? 'text-white/70' : 'text-slate-500'}`}>{a.what}</p>
-              <p className="mt-3 text-sm font-semibold" style={{ color: BRAND.orange }}>
+              <p className="mt-3 text-sm font-semibold" style={{ color: BRAND.gold }}>
                 {a.open} →
               </p>
             </a>
