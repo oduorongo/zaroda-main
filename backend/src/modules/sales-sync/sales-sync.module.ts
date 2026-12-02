@@ -10,10 +10,13 @@
 // The POS side ignores anything it has already stored, so sending everything each time is safe.
 // Needs SALES_SYNC_KEY (same value as SCHOOL_SALES_SYNC_KEY on the POS API); POS_API_URL
 // defaults to https://api.zarodashop.com. Without the key nothing is sent.
+// Practice schools for sales teams (tenants.practice_team_id) are never reported: see practice-school.ts.
 // ============================================================
 import { Injectable, Module } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import { DataSource } from 'typeorm';
+import { FinanceModule } from '../stubs.module';
+import { PracticeSchoolController, PracticeSchoolService } from './practice-school';
 
 // The POS takes JSON bodies up to 100 KB, so each request carries at most this many rows.
 const SCHOOL_CHUNK = 250;
@@ -45,13 +48,13 @@ export class SalesSyncService {
       const schools = await this.ds.query(
         `SELECT id::text AS id, name, created_at AS "signedUpAt", COALESCE(status, 'trial') <> 'suspended' AS active, COALESCE(sales_agent_ref, '') AS "agentRef"
            FROM tenants
-          WHERE COALESCE(account_type, 'school') <> 'individual'`,
+          WHERE COALESCE(account_type, 'school') <> 'individual' AND practice_team_id IS NULL`,
       );
       if (schools.length) {
         const payments = await this.ds.query(
           `SELECT p.id::text AS id, p.tenant_id::text AS "schoolId", p.amount::float AS "amountKes", p.paid_at AS "paidAt"
              FROM subscription_payments p JOIN tenants t ON t.id = p.tenant_id
-            WHERE COALESCE(t.account_type, 'school') <> 'individual' AND p.status = 'success' AND p.paid_at IS NOT NULL
+            WHERE COALESCE(t.account_type, 'school') <> 'individual' AND t.practice_team_id IS NULL AND p.status = 'success' AND p.paid_at IS NOT NULL
               AND COALESCE(p.is_test, false) = false AND p.amount > 0`,
         ).catch(() => []);
         const unmatched: string[] = [];
@@ -69,7 +72,7 @@ export class SalesSyncService {
         `SELECT p.id::text AS id, p.tenant_id::text AS "schoolId", t.name AS "schoolName", p.amount::float AS "amountKes",
                 p.paid_at AS "paidAt", p.mpesa_receipt AS reference
            FROM subscription_payments p JOIN tenants t ON t.id = p.tenant_id
-          WHERE p.status = 'success' AND p.paid_at IS NOT NULL AND COALESCE(p.is_test, false) = false AND p.amount > 0`,
+          WHERE p.status = 'success' AND p.paid_at IS NOT NULL AND COALESCE(p.is_test, false) = false AND p.amount > 0 AND t.practice_team_id IS NULL`,
       ).catch(() => []);
       for (const part of chunks(receipts, RECEIPT_CHUNK)) {
         await send({
@@ -121,5 +124,5 @@ export class SalesSyncService {
   }
 }
 
-@Module({ providers: [SalesSyncService] })
+@Module({ imports: [FinanceModule], controllers: [PracticeSchoolController], providers: [SalesSyncService, PracticeSchoolService] })
 export class SalesSyncModule {}
