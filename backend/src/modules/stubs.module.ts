@@ -197,7 +197,7 @@ class Invoice {
 @Controller('finance')
 @SchoolOnly()
 @UseGuards(JwtAuthGuard)
-class FinanceController {
+export class FinanceController {
   constructor(
     private readonly ds: DataSource,
     private readonly pdfExport: PdfExportService,
@@ -3649,6 +3649,7 @@ class TransportController {
   imports: [TypeOrmModule.forFeature([Invoice])],
   controllers: [FinanceController, MpesaPaybillController, MpesaCallbackController, PayrollController, TransportController],
   providers: [FinanceController, PdfExportService],
+  exports: [FinanceController],
 })
 export class FinanceModule {}
 
