@@ -6,12 +6,13 @@ import { useTheme } from '@/lib/hooks/useTheme';
 
 const BRAND = { navy: '#0f1f45', gold: '#d4af37', orange: '#f5820a' };
 const LINK = 'https://zarodaschool.com/apps';
-const SHARE_TEXT = 'ZARODA SCHOOL: School, Sports, KSEF and Books in one place.';
+const SHARE_TEXT = 'ZARODA SCHOOL: School, Sports, KSEF, Supplies and Books in one place.';
 
 const APPS = [
   { name: 'School', what: 'School management: learners, CBC marks and report cards, fees with M-Pesa, timetables, AI professional records and parents.', href: '/auth/login', open: 'Open School' },
   { name: 'Sports', what: 'Championships, athletics meets and ball games: registration, fixtures, live results, rankings and medal tables.', href: 'https://zarodasports.live', open: 'Open Sports' },
   { name: 'KSEF', what: 'The Kenya Science and Engineering Fair from school to national level: register projects, judge, rank and report.', href: 'https://ksef.zarodasports.live', open: 'Open KSEF' },
+  { name: 'Supplies', what: 'Order from your school suppliers on account: price lists, LPOs, deliveries, invoices and statements. Every supplier in one place.', href: '/apps/supplies', open: 'Open Supplies' },
   { name: 'Books', what: 'School books of accounts for bursars, heads and accountants: cash book, ledgers, trial balance and reports.', href: 'https://zarodabooks.com', open: 'Open Books' },
 ];
 

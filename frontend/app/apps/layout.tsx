@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 const title = 'ZARODA SCHOOL';
-const description = 'Every ZARODA school app in one place: ZARODA School (school management), Sports (games and championships), KSEF (science and engineering fair) and Books (school accounts).';
+const description = 'Every ZARODA school app in one place: ZARODA School (school management), Sports (games and championships), KSEF (science and engineering fair), Supplies (ordering from school suppliers) and Books (school accounts).';
 
 /** What a shared link to /apps shows on WhatsApp, Facebook and X: the title, a line and the picture. */
 export const metadata: Metadata = {
