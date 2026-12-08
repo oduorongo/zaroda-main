@@ -361,7 +361,7 @@ export default function HomePage() {
           <div className="inline-flex items-center gap-2 bg-green-50 border border-green-300 text-green-700 text-sm font-bold px-4 py-2 rounded-full mt-4">
             🎉 Your first term is free — you pay nothing until it ends
           </div>
-          <p className="text-[#7a82a8] mt-3">The prices below apply after your free first term. Save 30% when you have 3 or more streams.</p>
+          <p className="text-[#7a82a8] mt-3">The prices below apply after your free first term.</p>
         </div>
 
         <div className="grid sm:grid-cols-2 gap-5 max-w-3xl mx-auto">
