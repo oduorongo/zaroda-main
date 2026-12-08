@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>ZARODA SMS — User Guide</title>
+<title>ZARODA SCHOOL — User Guide</title>
 <style>
 /* ── TOKENS ─────────────────────────────────────────── */
 :root {
@@ -448,7 +448,7 @@ kbd {
       <div id="brand-fallback" style="display:none;align-items:center;gap:8px;">
         <div style="width:32px;height:32px;background:var(--gold);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;color:var(--navy-deep);">Z</div>
         <div class="brand-text">
-          <div class="brand-name">ZARODA SMS</div>
+          <div class="brand-name">ZARODA SCHOOL</div>
           <div class="brand-sub">User Guide</div>
         </div>
       </div>
@@ -474,6 +474,9 @@ kbd {
       <button class="nav-item" onclick="showPage('onboarding')" data-page="onboarding">
         <span class="nav-icon">🚀</span> School Onboarding
       </button>
+      <button class="nav-item" onclick="showPage('plans')" data-page="plans">
+        <span class="nav-icon">💳</span> Plans &amp; Subscription
+      </button>
     </div>
 
     <div class="nav-section">
@@ -498,6 +501,10 @@ kbd {
       </button>
       <button class="nav-item" onclick="showPage('discipline')" data-page="discipline">
         <span class="nav-icon">⚖️</span> Discipline & Guidance
+      </button>
+      <button class="nav-item" onclick="showPage('pro')" data-page="pro">
+        <span class="nav-icon">✨</span> Payroll, HR & Transport
+        <span class="nav-badge new">PRO</span>
       </button>
     </div>
 
@@ -533,7 +540,7 @@ kbd {
       />
     </div>
     <div class="version-tag">INNOVATIVE. RELIABLE. FORWARD.</div>
-    <div class="version-tag" style="margin-top:2px;">v1.0 · www.zarodasolutions.app</div>
+    <div class="version-tag" style="margin-top:2px;">zarodaschool.com</div>
   </div>
 </nav>
 
@@ -543,7 +550,7 @@ kbd {
     <div class="topbar-left">
       <button id="menu-toggle" onclick="toggleSidebar()">☰</button>
       <div>
-        <div class="topbar-title" id="topbar-title">Welcome to ZARODA SMS</div>
+        <div class="topbar-title" id="topbar-title">Welcome to ZARODA SCHOOL</div>
         <div class="topbar-breadcrumb" id="topbar-breadcrumb">User Guide → Getting Started</div>
       </div>
     </div>
@@ -578,7 +585,7 @@ kbd {
           />
           <div>
             <div class="hero-badge">🎓 ZARODA School Management System</div>
-            <h1 class="hero-title">Welcome to ZARODA SMS</h1>
+            <h1 class="hero-title">Welcome to ZARODA SCHOOL</h1>
           </div>
         </div>
         <p class="hero-sub">Kenya's CBC/CBE-aligned school management platform. Everything your school needs — academic records, finance, communication, library, sports, discipline, and AI-powered tools — in one place.</p>
@@ -629,6 +636,16 @@ kbd {
             <div class="module-card-name">Discipline</div>
             <div class="module-card-desc">Incident recording, counselling, behaviour records, QASO reports</div>
           </div>
+          <div class="module-card" onclick="showPage('pro')">
+            <div class="module-card-icon">✨</div>
+            <div class="module-card-name">Payroll, HR &amp; Transport</div>
+            <div class="module-card-desc">Pro plan: payroll with PAYE/NSSF/SHA, staff records, leave, recruitment, routes</div>
+          </div>
+        </div>
+
+        <div class="info-box info">
+          <span class="info-icon">📲</span>
+          <span><strong>The ZARODA SCHOOL app</strong>: install it from <strong>zarodaschool.com/apps</strong> (tap Install, or on iPhone Share → Add to Home Screen). One app opens Zaroda School, Sports, KSEF and Books. Its <strong>Supplies</strong> card keeps the ordering links of the school suppliers you buy from, so you can order from them without another app.</span>
         </div>
 
         <div class="info-box tip">
@@ -662,7 +679,7 @@ kbd {
       <div class="article-hero">
         <div class="hero-badge">👤 Access Control</div>
         <h1 class="hero-title">Roles & Permissions</h1>
-        <p class="hero-sub">ZARODA SMS has 11 roles. Each role sees only what is relevant to their work. Role assignment is done by the school administrator.</p>
+        <p class="hero-sub">ZARODA SCHOOL has 11 roles. Each role sees only what is relevant to their work. Role assignment is done by the school administrator.</p>
       </div>
       <div class="article-body">
         <h2 class="section-title"><span class="title-icon">🔑</span> Role Summary</h2>
@@ -673,6 +690,7 @@ kbd {
           <tbody>
             <tr><td><strong>HOI</strong></td><td>Head of Institution</td><td class="check">✓ Full</td><td class="check">✓ Approve</td><td class="check">✓ Full</td><td class="check">✓ All</td></tr>
             <tr><td><strong>DHOIS</strong></td><td>Deputy HOI</td><td class="check">✓ Full</td><td class="check">✓ Approve</td><td class="check">✓ Full</td><td class="check">✓ All</td></tr>
+            <tr><td><strong>DOS</strong></td><td>Director of Studies (same as HOI, except finance)</td><td class="cross">—</td><td class="check">✓ Approve</td><td class="check">✓ Full</td><td class="check">✓ All but finance</td></tr>
             <tr><td><strong>Bursar</strong></td><td>Finance Officer</td><td class="check">✓ Full</td><td class="cross">—</td><td class="cross">—</td><td class="check">✓ Finance</td></tr>
             <tr><td><strong>Games Dept</strong></td><td>Games/Sports Teacher</td><td class="cross">—</td><td class="check">✓ Own</td><td class="cross">—</td><td class="check">✓ Sports</td></tr>
             <tr><td><strong>Class Teacher</strong></td><td>Form/Class Teacher</td><td class="cross">—</td><td class="check">✓ Own</td><td class="check">✓ Record</td><td class="check">✓ Class</td></tr>
@@ -694,14 +712,14 @@ kbd {
       <div class="article-hero">
         <div class="hero-badge">🚀 Setup</div>
         <h1 class="hero-title">School Onboarding</h1>
-        <p class="hero-sub">Get your school live on ZARODA SMS in minutes. Start with one class — the whole school can join later.</p>
+        <p class="hero-sub">Get your school live on ZARODA SCHOOL in minutes. Start with one class — the whole school can join later.</p>
         <div class="roles-access"><span class="role-tag">HOI</span><span class="role-tag">Admin</span></div>
       </div>
       <div class="article-body">
         <h2 class="section-title"><span class="title-icon">📝</span> Getting Started</h2>
         <div class="steps">
-          <div class="step-card"><div class="step-num">1</div><div class="step-content"><div class="step-label">Create your account</div><div class="step-desc">Sign up at app.zarodasolutions.app or use a teacher's invite link. Enter your school name, county, sub-county and zone.</div></div></div>
-          <div class="step-card"><div class="step-num">2</div><div class="step-content"><div class="step-label">Set up your first stream</div><div class="step-desc">Add one class (e.g. "Grade 4 North") to start. You can add more streams anytime. 2-week free trial, no card needed.</div></div></div>
+          <div class="step-card"><div class="step-num">1</div><div class="step-content"><div class="step-label">Create your account</div><div class="step-desc">Sign up at zarodaschool.com or use a teacher's invite link. Enter your school name, county, sub-county and zone. If a school with the same name is already on ZARODA, you are warned before a second copy is made.</div></div></div>
+          <div class="step-card"><div class="step-num">2</div><div class="step-content"><div class="step-label">Set up your streams</div><div class="step-desc">Add one class (e.g. "Grade 4 North") to start, or create several grades' streams at once. You can add more streams anytime. Your first term is free, no card needed.</div></div></div>
           <div class="step-card"><div class="step-num">3</div><div class="step-content"><div class="step-label">Register learners</div><div class="step-desc">Bulk upload via CSV or PDF, or add individually. The AI parser reads most PDF admission lists automatically.</div></div></div>
           <div class="step-card"><div class="step-num">4</div><div class="step-content"><div class="step-label">Invite your teachers</div><div class="step-desc">Go to Staff → Invite. Each teacher receives a link to create their account and is assigned their stream(s).</div></div></div>
           <div class="step-card"><div class="step-num">5</div><div class="step-content"><div class="step-label">Generate the timetable</div><div class="step-desc">ZARODA auto-generates a KICD-compliant timetable for each grade band. Review, adjust if needed, then publish.</div></div></div>
@@ -709,7 +727,39 @@ kbd {
         </div>
         <div class="info-box warn">
           <span class="info-icon">⚠️</span>
-          <span>Your 2-week free trial covers all modules with no restrictions. After the trial, billing is <strong>KES 2,400/stream/year</strong> (primary/junior) or <strong>KES 3,360/stream/year</strong> (senior). Schools with 3+ streams get a 30% discount.</span>
+          <span>Your <strong>first term is free</strong>. After that, billing is <strong>KES 2,400 per stream per year</strong> (pre-primary to Grade 9) or <strong>KES 3,360 per stream per year</strong> (Grade 10–12). Streams with no learners are never charged. See <a href="#" onclick="showPage('plans');return false;">Plans &amp; Subscription</a>.</span>
+        </div>
+        <div class="info-box tip">
+          <span class="info-icon">💡</span>
+          <span>Your dashboard shows a <strong>numbered setup checklist</strong> with what is still missing, and ZARODA emails a reminder while setup is incomplete.</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- ══ PLANS & SUBSCRIPTION ══════════════════════════ -->
+    <article class="article article-hidden" id="page-plans">
+      <div class="article-hero">
+        <div class="hero-badge">💳 Billing</div>
+        <h1 class="hero-title">Plans &amp; Subscription</h1>
+        <p class="hero-sub">You pay ZARODA per stream per year, by M-Pesa, from the Subscription page. Each stream has its own paid-through date.</p>
+        <div class="roles-access"><span class="role-tag">HOI</span><span class="role-tag">Owner</span></div>
+      </div>
+      <div class="article-body">
+        <h2 class="section-title"><span class="title-icon">📦</span> Essential and Pro</h2>
+        <table class="role-table">
+          <thead><tr><th>Plan</th><th>What it includes</th><th>Price</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Essential</strong></td><td>Academic, timetable, marks and report cards, finance and fees, communication, library, sports, discipline, professional records</td><td>KES 2,400 per stream per year (pre-primary to Grade 9); KES 3,360 (Grade 10–12)</td></tr>
+            <tr><td><strong>Pro</strong></td><td>Everything in Essential, plus <strong>payroll</strong>, <strong>HR</strong> (staff records, leave, appraisals, recruitment) and <strong>student transport</strong></td><td>Essential, plus KES 4,500 per school per year (flat, not per stream)</td></tr>
+          </tbody>
+        </table>
+
+        <h2 class="section-title"><span class="title-icon">📅</span> Free period, grace and read-only</h2>
+        <div class="steps">
+          <div class="step-card"><div class="step-num">1</div><div class="step-content"><div class="step-label">First term free</div><div class="step-desc">A new school uses ZARODA free for the rest of the term it joins in (joining in a holiday: the coming term). Schools that joined before 16 November 2026 are free until 15 January 2027.</div></div></div>
+          <div class="step-card"><div class="step-num">2</div><div class="step-content"><div class="step-label">Invoice and 14 days' grace</div><div class="step-desc">When a stream's free or paid time ends, the school is invoiced by email and the stream keeps working for 14 more days.</div></div></div>
+          <div class="step-card"><div class="step-num">3</div><div class="step-content"><div class="step-label">Pay by M-Pesa</div><div class="step-desc">On <strong>Subscription</strong>, tick the streams (and Pro) to pay for, enter the M-Pesa number and approve the prompt. Each stream is covered for a year and a receipt is issued.</div></div></div>
+          <div class="step-card"><div class="step-num">4</div><div class="step-content"><div class="step-label">Read-only if unpaid</div><div class="step-desc">After the grace, an unpaid stream becomes read-only: nothing is hidden, but new marks, attendance, timetable changes and report-card remarks are refused until it is paid. <strong>Fee collection always keeps working.</strong></div></div></div>
         </div>
       </div>
     </article>
@@ -751,8 +801,41 @@ kbd {
         <div class="steps">
           <div class="step-card"><div class="step-num">1</div><div class="step-content"><div class="step-label">Go to Learners → Add Learner</div><div class="step-desc">Add individually or bulk upload. For bulk upload, upload the PDF admission list — AI extracts names, admission numbers, and DOBs.</div></div></div>
           <div class="step-card"><div class="step-num">2</div><div class="step-content"><div class="step-label">Assign to a stream</div><div class="step-desc">Each learner belongs to one stream per academic year. Stream determines their timetable, teacher, and report card.</div></div></div>
-          <div class="step-card"><div class="step-num">3</div><div class="step-content"><div class="step-label">Link a parent account</div><div class="step-desc">Enter the guardian's phone number and email. They receive an SMS with login details to access the parent portal.</div></div></div>
+          <div class="step-card"><div class="step-num">3</div><div class="step-content"><div class="step-label">Link a parent account</div><div class="step-desc">Enter the guardian's phone number and email. The class teacher can create or reset the parent's login under My Learners and share it on WhatsApp. Parents sign in with their phone number, however it was saved.</div></div></div>
         </div>
+        <p>An admin can <strong>move a learner to another stream</strong> or delete a learner or stream added by mistake. Streams for several grades can be created at once.</p>
+
+        <h2 class="section-title"><span class="title-icon">✍️</span> Marks, Exams and CATs</h2>
+        <ul>
+          <li><strong>Exams</strong>: set up each assessment and the grades it is for. A deleted exam can be restored by the HOI within 90 days.</li>
+          <li><strong>Enter Marks</strong>: teachers enter marks for their learning areas; an admin can enter them for a teacher. A mark cannot be more than the exam's "out of".</li>
+          <li><strong>Paper 1 &amp; 2 Setup</strong>: flag subjects written as two papers; only those subjects ask for two marks.</li>
+          <li><strong>CATs</strong>: teachers set their own CATs and enter marks <strong>question by question</strong>. ZARODA totals each strand, gives each learner a performance level, and makes an <strong>item analysis</strong> (which questions the class found hard), a mark sheet PDF and a CAT report for parents.</li>
+          <li><strong>Rubric Setup</strong>: customise the KICD rubric for your school and add your own learning areas; they then appear in Enter Marks and the Assessment Book.</li>
+          <li><strong>Assessment Book</strong>: each learner's rubric progress. Parents see it with <strong>Watch</strong> links to short videos for learning at home. It does not appear on the report card.</li>
+        </ul>
+
+        <h2 class="section-title"><span class="title-icon">🧾</span> Report Card Settings</h2>
+        <p>Under <strong>Report Card Settings</strong> choose whether levels are shown, set the report card's <strong>total marks</strong> (or let ZARODA work it out from the class's learning areas), and add your own remarks. The mark list can also show one combined list for a whole grade across its streams, with each learning area's mean.</p>
+
+        <h2 class="section-title"><span class="title-icon">🏆</span> KJSEA Results Analysis</h2>
+        <p>For Grade 9: the admin types each learner's KJSEA points per subject, and ZARODA calculates everything else — totals, means, subject rankings and the school's analysis. Print it or download it as a PDF on the school's letterhead.</p>
+
+        <h2 class="section-title"><span class="title-icon">⬆️</span> Promote Learners (end of year)</h2>
+        <div class="steps">
+          <div class="step-card"><div class="step-num">1</div><div class="step-content"><div class="step-label">Academic → Promote Learners</div><div class="step-desc">For the HOI, a deputy, the Director of Studies or a school administrator.</div></div></div>
+          <div class="step-card"><div class="step-num">2</div><div class="step-content"><div class="step-label">Work from the top grade down</div><div class="step-desc">A class can only move into a class that has already moved up, so Grade 3 goes before Grade 2. Grade 9 completes Junior School instead of moving to Grade 10.</div></div></div>
+          <div class="step-card"><div class="step-num">3</div><div class="step-content"><div class="step-label">Review and confirm</div><div class="step-desc">Choose what happens to each learner (or use Set all), check the summary, and confirm. Learners pick up the new grade's learning areas; their old marks stay with the year and grade they were earned in. You can undo a promotion within 30 days.</div></div></div>
+        </div>
+
+        <h2 class="section-title"><span class="title-icon">🎓</span> Grade 10 Selection</h2>
+        <p>Parents, teachers and admins fill in the <strong>Grade 10 Senior School selection form</strong> with the KEMIS selection link and notes for parents. Admins and teachers can print blank forms in bulk, one learner per A4 page.</p>
+
+        <h2 class="section-title"><span class="title-icon">🕐</span> Timetable your way</h2>
+        <p>Each school can adjust its timetable structure (lesson times, breaks), add <strong>remedial lessons</strong> early in the morning or late in the evening, and edit lessons by hand. ZARODA warns when a teacher would be booked twice.</p>
+
+        <h2 class="section-title"><span class="title-icon">📆</span> Duty Roster &amp; Activities Calendar</h2>
+        <p>Under <strong>School Life → Duty Roster</strong>, publish the term's teacher duty roster and the school's activities calendar. Teachers see the current week highlighted on their own dashboard.</p>
       </div>
     </article>
 
@@ -766,8 +849,13 @@ kbd {
       </div>
       <div class="article-body">
         <h2 class="section-title"><span class="title-icon">📱</span> M-Pesa Payments</h2>
+        <p>First connect the school's own M-Pesa under <strong>Finance → M-Pesa Settings</strong>, so fees go straight to the school:</p>
+        <ul>
+          <li><strong>Direct Paybill (Safaricom Daraja)</strong>: your Paybill or Till number and the consumer key, secret and passkey from your Daraja app. Supports the M-Pesa prompt <em>and</em> parents paying from their own M-Pesa menu with the admission number as the account.</li>
+          <li><strong>Tuma</strong>: your Tuma account email and API key, for a school without a Paybill.</li>
+        </ul>
         <div class="steps">
-          <div class="step-card"><div class="step-num">1</div><div class="step-content"><div class="step-label">Parent pays via M-Pesa</div><div class="step-desc">Bursar enters parent's phone number and clicks "Send STK Push". Parent receives a prompt on their phone to enter their PIN.</div></div></div>
+          <div class="step-card"><div class="step-num">1</div><div class="step-content"><div class="step-label">Parent pays via M-Pesa</div><div class="step-desc">The bursar enters the parent's phone number and sends the prompt, or the parent pays from <strong>My Children</strong> in their own ZARODA account. A parent with several children can use <strong>Pay for all my children</strong>: one prompt per child, one after another.</div></div></div>
           <div class="step-card"><div class="step-num">2</div><div class="step-content"><div class="step-label">Automatic reconciliation</div><div class="step-desc">Once parent approves, ZARODA automatically matches the payment to the learner's account using their admission number. No manual entry needed.</div></div></div>
           <div class="step-card"><div class="step-num">3</div><div class="step-content"><div class="step-label">Receipt generated instantly</div><div class="step-desc">A receipt (RCP-YYYY-NNNNN) is created and sent to the parent. The cashbook is updated automatically.</div></div></div>
         </div>
@@ -793,6 +881,47 @@ kbd {
 
         <h2 class="section-title"><span class="title-icon">💼</span> The Bursar Account</h2>
         <p>A bursar is a staff account with finance access. The HOI or admin creates it under Academic → Teachers by adding the person and choosing the <strong>Bursar</strong> role. The bursar signs in with their email and a system-generated password (which they change on first login), and sees the Finance module — fee structures, payments, invoices, and expenses — for their school.</p>
+        <ul>
+          <li><strong>Class teachers collecting fees</strong>: the admin sets the fee structure; a school can let class teachers record payments for their own class. Every payment shows who recorded or edited it.</li>
+          <li><strong>Private schools</strong>: fee collection, finance reports, payroll and expenses are for the owner and the bursar/accounts clerk. The owner can give the HOI access under Finance → M-Pesa Settings.</li>
+        </ul>
+
+        <h2 class="section-title"><span class="title-icon">📒</span> The Books and Reports</h2>
+        <ul>
+          <li><strong>Accounting</strong>: cash book (daily collections summarised), ledger, trial balance and statements, run over a <strong>financial year</strong> with opening balances.</li>
+          <li><strong>Expenses</strong> are charged to a vote head, so each vote head's ledger balances.</li>
+          <li>Fee payments are shared across vote heads and tagged with the fee's own term. Every finance report has a <strong>term and academic-year filter</strong>.</li>
+          <li>Every finance document (invoice, receipt, fee structure, reports) prints or downloads as a PDF with the school's heading.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- ══ PRO: PAYROLL, HR & TRANSPORT ══════════════════ -->
+    <article class="article article-hidden" id="page-pro">
+      <div class="article-hero">
+        <div class="hero-badge">✨ Pro plan</div>
+        <h1 class="hero-title">Payroll, HR &amp; Transport</h1>
+        <p class="hero-sub">On the Pro plan: pay school-employed staff with statutory deductions, keep staff records, and run student transport.</p>
+        <div class="roles-access"><span class="role-tag">HOI</span><span class="role-tag">Bursar</span><span class="role-tag">Owner</span></div>
+      </div>
+      <div class="article-body">
+        <h2 class="section-title"><span class="title-icon">💵</span> Payroll (Finance → Payroll)</h2>
+        <div class="steps">
+          <div class="step-card"><div class="step-num">1</div><div class="step-content"><div class="step-label">Set each staff member's pay</div><div class="step-desc">Salary for school-paid staff. Teachers paid by <strong>TSC</strong> are left out of the normal run; they are only paid here for remedial lessons, at their remedial rate per lesson.</div></div></div>
+          <div class="step-card"><div class="step-num">2</div><div class="step-content"><div class="step-label">Run the month</div><div class="step-desc">ZARODA works out gross pay, <strong>PAYE, NSSF, SHA and the Housing Levy</strong>, and any loan deduction. Running the same month again while it is a draft recomputes it — nothing is duplicated.</div></div></div>
+          <div class="step-card"><div class="step-num">3</div><div class="step-content"><div class="step-label">Finalise and pay</div><div class="step-desc">Print payslips and export the bulk payment file for the bank. A <strong>P9-style summary</strong> per staff member comes from finalised runs (check it against KRA's current P9A form before filing).</div></div></div>
+        </div>
+        <p><strong>Staff loans</strong>: disbursing a loan posts it to Expenses at once; the monthly deduction pays it down in each payroll run.</p>
+
+        <h2 class="section-title"><span class="title-icon">🗂</span> HR (Staff)</h2>
+        <ul>
+          <li><strong>Staff Records</strong>: each staff member's profile and documents, <strong>appraisals</strong> and <strong>disciplinary records</strong>.</li>
+          <li><strong>Leave</strong>: staff request leave; the HOI approves or declines.</li>
+          <li><strong>Recruitment</strong>: post jobs on your public careers page and track applicants.</li>
+        </ul>
+
+        <h2 class="section-title"><span class="title-icon">🚌</span> Student Transport</h2>
+        <p>Set up <strong>routes</strong> with their stops, <strong>vehicles</strong> and <strong>drivers</strong>, then assign each learner to one route. Transport fees are billed with the learner's fees, and parents see their child's route in their portal.</p>
       </div>
     </article>
 
@@ -813,7 +942,11 @@ kbd {
         </div>
 
         <h2 class="section-title"><span class="title-icon">💸</span> Fee Reminders</h2>
-        <p>Send bulk fee reminders to all parents with outstanding balances in one click. ZARODA automatically personalises each message with the learner's name, balance, and due date. Choose SMS, WhatsApp, or email.</p>
+        <p>Send bulk fee reminders to all parents with outstanding balances in one click. ZARODA automatically personalises each message with the learner's name, balance, and due date. The <strong>History</strong> button shows what was sent and to whom.</p>
+        <div class="info-box warn">
+          <span class="info-icon">⚠️</span>
+          <span><strong>SMS is paused for now</strong> while ZARODA's SMS sender name is registered with the networks. Announcements and reminders go by email and in the app meanwhile; SMS options come back once registration is done.</span>
+        </div>
 
         <h2 class="section-title"><span class="title-icon">💬</span> Parent–Teacher Messages</h2>
         <div class="steps">
@@ -822,7 +955,7 @@ kbd {
         </div>
 
         <h2 class="section-title"><span class="title-icon">📧</span> SMS &amp; Email Delivery</h2>
-        <p>ZARODA sends SMS through Africa's Talking and email through a secure mail account. These power fee reminders, announcements with SMS, and account emails like password resets. Delivery is centrally managed by ZARODA, so schools don't need to configure anything.</p>
+        <p>ZARODA sends email and (once SMS is back) SMS for your school: fee reminders, announcements and account emails like password resets. Delivery is centrally managed by ZARODA, so schools don't need to configure anything. Replies to ZARODA's automatic emails reach info@zarodasolutions.app.</p>
 
         <h2 class="section-title"><span class="title-icon">🔑</span> Forgot / Reset Password</h2>
         <p>Any user who forgets their password can reset it themselves — no admin needed.</p>
@@ -852,12 +985,14 @@ kbd {
           <div class="step-card"><div class="step-num">1</div><div class="step-content"><div class="step-label">Generate Scheme of Work</div><div class="step-desc">Select subject, grade, and term. AI reads the KICD syllabus and generates all strands, sub-strands, SLOs, Key Inquiry Questions, and activities for every week.</div></div></div>
           <div class="step-card"><div class="step-num">2</div><div class="step-content"><div class="step-label">Generate Lesson Plans</div><div class="step-desc">For each week in your scheme, generate a full CBC lesson plan: Introduction → Development → Conclusion, plus Core Competencies, Values, and PCIs.</div></div></div>
           <div class="step-card"><div class="step-num">3</div><div class="step-content"><div class="step-label">Generate Lesson Notes</div><div class="step-desc">From each lesson plan, generate detailed teaching notes: board work, worked examples, probing questions, and expected learner responses.</div></div></div>
-          <div class="step-card"><div class="step-num">4</div><div class="step-content"><div class="step-label">Submit for HOI Approval</div><div class="step-desc">Submit your documents from the Teacher Folder. HOI reviews and approves, requests revision, or rejects with comments.</div></div></div>
+          <div class="step-card"><div class="step-num">4</div><div class="step-content"><div class="step-label">Submit for HOI Approval</div><div class="step-desc">Submit your documents from the Teacher Folder. The HOI opens the full document, then approves (the approver's name and date are stamped on it), requests revision (you edit and resubmit), or rejects with comments.</div></div></div>
         </div>
-        <div class="info-box warn">
-          <span class="info-icon">⚠️</span>
-          <span>Suspension and expulsion actions require <strong>HOI approval</strong> before taking effect. The system blocks these actions until an HOI or Deputy reviews and approves.</span>
-        </div>
+        <ul>
+          <li>Choose the <strong>term</strong> and the strands and sub-strands before generating a scheme. You can only generate for the classes and learning areas you are assigned.</li>
+          <li>Each generated item is paid from your <strong>Professional Records wallet</strong>, topped up by M-Pesa. Your <strong>first Scheme of Work is free</strong>. Refer another teacher and earn KES 30 when they first spend.</li>
+          <li>Lesson notes are in point form and can be generated as a <strong>learner copy</strong>. Download as Word or PDF; documents carry the school's name.</li>
+          <li><strong>Individual teachers</strong> (no school account) can sign up just for Professional Records, and later join their school by its invite link.</li>
+        </ul>
       </div>
     </article>
 
@@ -923,7 +1058,7 @@ kbd {
         <h2 class="section-title"><span class="title-icon">📋</span> Recording an Incident</h2>
         <div class="steps">
           <div class="step-card"><div class="step-num">1</div><div class="step-content"><div class="step-label">Go to Discipline → Record Incident</div><div class="step-desc">Pick the learner's class first, then search for the learner within that class by name or admission number. Choose the severity (minor / moderate / major / critical) and write a factual description.</div></div></div>
-          <div class="step-card"><div class="step-num">2</div><div class="step-content"><div class="step-label">Log the action taken</div><div class="step-desc">Record what action was taken (verbal warning, detention, parent meeting, etc.). Suspensions and expulsions require HOI approval.</div></div></div>
+          <div class="step-card"><div class="step-num">2</div><div class="step-content"><div class="step-label">Log the action taken</div><div class="step-desc">Record what action was taken (verbal warning, detention, parent meeting, etc.). Suspensions and expulsions require HOI approval: the system blocks them until an HOI or Deputy reviews and approves.</div></div></div>
           <div class="step-card"><div class="step-num">3</div><div class="step-content"><div class="step-label">Notify the parent</div><div class="step-desc">Use the "Notify Parent" button to log the communication. Choose the channel (call, SMS, WhatsApp, email, in-person).</div></div></div>
         </div>
 
@@ -998,13 +1133,17 @@ kbd {
       <div class="article-hero">
         <div class="hero-badge">❓ Help</div>
         <h1 class="hero-title">Frequently Asked Questions</h1>
-        <p class="hero-sub">Quick answers to the most common questions about ZARODA SMS.</p>
+        <p class="hero-sub">Quick answers to the most common questions about ZARODA SCHOOL.</p>
       </div>
       <div class="article-body">
         <h2 class="section-title"><span class="title-icon">💰</span> Billing</h2>
         <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">How much does ZARODA SMS cost? <span class="faq-chevron">▼</span></button>
-          <div class="faq-a">KES 2,400 per stream per year for primary and junior schools (Grade 1–9). KES 3,360 per stream per year for senior schools (Grade 10–12). Schools with 3 or more streams get a 30% discount. There is a 2-week free trial — no credit card required to start.</div>
+          <button class="faq-q" onclick="toggleFaq(this)">How much does ZARODA SCHOOL cost? <span class="faq-chevron">▼</span></button>
+          <div class="faq-a">Your first term is free. Then KES 2,400 per stream per year up to Grade 9, and KES 3,360 per stream per year for Grade 10–12. Streams with no learners are free. The Pro plan (payroll, HR and transport) adds KES 4,500 per school per year. Pay by M-Pesa on the Subscription page. See Plans &amp; Subscription.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">What happens if we don't pay on time? <span class="faq-chevron">▼</span></button>
+          <div class="faq-a">The stream keeps working for 14 days after its cover ends. After that it becomes read-only (you can see everything, but not add marks, attendance or timetable changes) until it is paid. Fee collection never stops.</div>
         </div>
         <div class="faq-item">
           <button class="faq-q" onclick="toggleFaq(this)">Can parents see what their child has borrowed from the library? <span class="faq-chevron">▼</span></button>
@@ -1018,15 +1157,19 @@ kbd {
         <h2 class="section-title"><span class="title-icon">🔧</span> Technical</h2>
         <div class="faq-item">
           <button class="faq-q" onclick="toggleFaq(this)">Does ZARODA work offline? <span class="faq-chevron">▼</span></button>
-          <div class="faq-a">ZARODA is a web-based progressive web app (PWA). You need internet to load data and save changes. However, recently viewed pages are cached and can be read offline. The mobile app (coming soon) will have offline data entry that syncs when reconnected.</div>
+          <div class="faq-a">ZARODA works over the internet: you need a connection to load data and save changes. Install the ZARODA SCHOOL app from zarodaschool.com/apps for quick access from your home screen.</div>
         </div>
         <div class="faq-item">
           <button class="faq-q" onclick="toggleFaq(this)">Can I use ZARODA on a phone? <span class="faq-chevron">▼</span></button>
-          <div class="faq-a">Yes. ZARODA SMS is fully mobile-responsive and works on any smartphone browser. All core features — fee collection, attendance, announcements — are optimised for small screens. Install it as a PWA from your browser for a native app feel.</div>
+          <div class="faq-a">Yes. ZARODA SCHOOL is fully mobile-responsive and works on any smartphone browser. All core features — fee collection, attendance, announcements — are optimised for small screens. Install the ZARODA SCHOOL app from zarodaschool.com/apps.</div>
         </div>
         <div class="faq-item">
           <button class="faq-q" onclick="toggleFaq(this)">How is M-Pesa connected? <span class="faq-chevron">▼</span></button>
-          <div class="faq-a">ZARODA integrates with Safaricom's Daraja API (M-Pesa for Business). You need an M-Pesa for Business (Paybill) account. Your bursar enters the API credentials in Finance → Settings. STK push, C2B, and auto-reconciliation all work once configured.</div>
+          <div class="faq-a">Under Finance → M-Pesa Settings, connect either your own Paybill or Till through Safaricom Daraja (consumer key, secret and passkey from your Daraja app), or a Tuma account (email and API key) if you have no Paybill. Fees then go straight to the school and are matched to learners automatically.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">How is our data protected? <span class="faq-chevron">▼</span></button>
+          <div class="faq-a">ZARODA follows Kenya's Data Protection Act 2019. Admins see who opened personal records and the retention rules under Data Protection in the menu. The privacy policy and terms are on zarodaschool.com.</div>
         </div>
 
         <h2 class="section-title"><span class="title-icon">📚</span> CBC / Academic</h2>
@@ -1115,9 +1258,11 @@ kbd {
 <script>
 // ── PAGE NAVIGATION ──────────────────────────────────────────
 const pages = {
-  'welcome':        { title: 'Welcome to ZARODA SMS',     breadcrumb: 'Getting Started' },
+  'welcome':        { title: 'Welcome to ZARODA SCHOOL',     breadcrumb: 'Getting Started' },
   'roles':          { title: 'Roles & Permissions',       breadcrumb: 'Getting Started' },
   'onboarding':     { title: 'School Onboarding',         breadcrumb: 'Getting Started' },
+  'plans':          { title: 'Plans & Subscription',      breadcrumb: 'Getting Started' },
+  'pro':            { title: 'Payroll, HR & Transport',   breadcrumb: 'Modules' },
   'academic':       { title: 'Academic Core & Timetable', breadcrumb: 'Modules' },
   'finance':        { title: 'Finance & Fees',            breadcrumb: 'Modules' },
   'communication':  { title: 'Communication',             breadcrumb: 'Modules' },
@@ -1191,11 +1336,13 @@ function setRole(role, btn) {
 
 // ── SEARCH ───────────────────────────────────────────────────
 const searchIndex = [
-  { page:'welcome',       text:'Welcome overview modules dashboard',                    title:'Welcome to ZARODA SMS' },
+  { page:'welcome',       text:'Welcome overview modules dashboard',                    title:'Welcome to ZARODA SCHOOL' },
   { page:'roles',         text:'roles permissions HOI teacher bursar parent learner',   title:'Roles & Permissions' },
   { page:'onboarding',    text:'onboarding setup getting started school streams trial', title:'School Onboarding' },
-  { page:'academic',      text:'timetable KICD CBC academic learners streams report card performance levels assessment', title:'Academic Core' },
-  { page:'finance',       text:'fees mpesa payment invoice receipt payroll FPE FDJSE FDSSE cashbook debtors fee structure multiple classes delete bursar balance', title:'Finance & Fees' },
+  { page:'plans',         text:'plans subscription price billing essential pro free first term grace read-only stream pay mpesa', title:'Plans & Subscription' },
+  { page:'pro',           text:'pro payroll paye nssf sha housing levy payslip loans p9 tsc remedial hr staff records leave appraisal disciplinary recruitment jobs careers transport routes vehicles drivers', title:'Payroll, HR & Transport' },
+  { page:'academic',      text:'timetable KICD CBC academic learners streams report card performance levels assessment exams enter marks cat cats item analysis rubric kjsea promote promotion grade 10 selection kemis remedial duty roster calendar move learner', title:'Academic Core' },
+  { page:'finance',       text:'fees mpesa payment invoice receipt FPE FDJSE FDSSE cashbook debtors fee structure multiple classes delete bursar balance daraja tuma paybill pay for all my children accounting ledger trial balance financial year vote head expenses term filter', title:'Finance & Fees' },
   { page:'communication', text:'SMS email announcements WhatsApp push notification parent teacher message forgot password reset link', title:'Communication' },
   { page:'prorecords',    text:'scheme of work lesson plan notes professional records KICD CBC submission approval', title:'Professional Records' },
   { page:'library',       text:'library books borrow return catalogue barcode accession bulk issue parent view', title:'Library' },
