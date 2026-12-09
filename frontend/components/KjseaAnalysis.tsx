@@ -38,7 +38,8 @@ const loadScript = (src: string) => new Promise<void>((resolve, reject) => {
   s.src = src; s.onload = () => resolve(); s.onerror = () => reject(new Error('PDF tools could not load'));
   document.head.appendChild(s);
 });
-const fmt = (n: number | null, d = 2) => n === null || Number.isNaN(n) ? '—' : n.toFixed(d).replace(/\.?0+$/, '');
+/** Figures are shown as whole numbers; ranks and levels are still worked out from the exact values. */
+const fmt = (n: number | null) => n === null || Number.isNaN(n) ? '—' : String(Math.round(n));
 
 export default function KjseaAnalysis() {
   const thisYear = new Date().getFullYear();
@@ -339,7 +340,7 @@ export default function KjseaAnalysis() {
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4" data-pdf-section>
             {[
               ['Candidates', `${sat.length}${sat.length !== learners.length ? ` of ${learners.length}` : ''}`],
-              ['School mean', schoolMean === null ? '—' : `${fmt(schoolMean, 4)} / 8`],
+              ['School mean', schoolMean === null ? '—' : `${fmt(schoolMean)} / 8`],
               ['School %', schoolPct === null ? '—' : `${fmt(schoolPct)}%`],
               ['Boys / Girls mean', `${fmt(avg(boysSat))} / ${fmt(avg(girlsSat))}`],
             ].map(([k, v]) => (
@@ -396,7 +397,7 @@ export default function KjseaAnalysis() {
                     <td className={`${td} text-center font-semibold`}>{r.count ? r.total : '—'}{r.count && r.count < 9 ? <span className="text-amber-600" title={`${r.count} of 9 subjects entered`}>*</span> : null}</td>
                     <td className={`${td} text-center`}>{fmt(r.pct)}</td>
                     <td className={`${td} text-center`}>{r.pl ?? '—'}</td>
-                    <td className={`${td} text-center`}>{fmt(r.mean, 4)}</td>
+                    <td className={`${td} text-center`}>{fmt(r.mean)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -406,12 +407,12 @@ export default function KjseaAnalysis() {
                   {columns.map(c => {
                     const codes = c.key === 'RE' ? reInUse : [c.key];
                     const vals = sat.flatMap(r => codes.map(k => r.pts[k]).filter(v => v != null));
-                    return <td key={c.key} className={`${td} text-center`}>{vals.length ? fmt(vals.reduce((a, b) => a + b, 0) / vals.length, 4) : '—'}</td>;
+                    return <td key={c.key} className={`${td} text-center`}>{vals.length ? fmt(vals.reduce((a, b) => a + b, 0) / vals.length) : '—'}</td>;
                   })}
                   <td className={`${td} text-center`}>{sat.length ? fmt(sat.reduce((a, r) => a + r.total, 0) / sat.length) : '—'}</td>
                   <td className={`${td} text-center`}>{fmt(schoolPct)}</td>
                   <td className={td}></td>
-                  <td className={`${td} text-center`}>{fmt(schoolMean, 4)}</td>
+                  <td className={`${td} text-center`}>{fmt(schoolMean)}</td>
                 </tr>
                 {/* Subject names under the totals, as on the KJSEA analysis sheet. */}
                 <tr style={{ borderTop: '1px solid var(--border)' }}>
@@ -441,7 +442,7 @@ export default function KjseaAnalysis() {
                   <span className="w-20 font-semibold text-theme-heading">{s.code} <span className="text-xs font-medium text-theme-muted">{ABBR[s.code]}</span></span>
                   <span className="w-44 truncate text-theme-muted hidden sm:inline">{nameOf(s.code)}</span>
                   <div className="flex-1 h-2.5 rounded bg-surface-2 overflow-hidden"><div className="h-full rounded bg-[#1a2e5a]" style={{ width: `${((s.mean || 0) / 8) * 100}%` }} /></div>
-                  <span className="w-16 text-right font-semibold">{fmt(s.mean, 4)}</span>
+                  <span className="w-16 text-right font-semibold">{fmt(s.mean)}</span>
                 </div>
               ))}
             </div>
