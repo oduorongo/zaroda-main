@@ -21,7 +21,7 @@ const config: Config = {
           border: '#e2e6f0',
         },
       },
-      fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+      fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], serif: ['var(--font-serif)', 'Georgia', 'serif'] },
       borderRadius: { xl: '12px', '2xl': '16px', '3xl': '20px' },
       boxShadow: {
         card:  '0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.04)',

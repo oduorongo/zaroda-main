@@ -1,8 +1,11 @@
 // app/page.tsx — Homepage route: SEO metadata + structured data around the client HomePage
 import type { Metadata } from 'next';
+import { Playfair_Display } from 'next/font/google';
 import HomePage from '@/components/home-page';
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
+
+const serif = Playfair_Display({ subsets: ['latin'], display: 'swap', variable: '--font-serif' });
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -27,9 +30,9 @@ const jsonLd = {
 
 export default function Page() {
   return (
-    <>
+    <div className={serif.variable}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <HomePage />
-    </>
+    </div>
   );
 }

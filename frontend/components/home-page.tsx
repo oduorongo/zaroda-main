@@ -165,11 +165,11 @@ export default function HomePage() {
           </nav>
           <div className="flex items-center gap-2">
             {user ? (
-              <Link href={homePathForRole(user.role)} className="btn-primary text-sm">Go to Dashboard</Link>
+              <Link href={homePathForRole(user.role)} className="text-sm font-semibold bg-[#0f1c38] text-white px-4 py-2 rounded-lg hover:bg-[#1a2e5a]">Go to dashboard</Link>
             ) : (
               <>
-                <Link href="/auth/login" className="text-sm font-semibold text-[#1a2e5a] px-3 py-2 hover:bg-[#f4f6fb] rounded-xl">Sign In</Link>
-                <Link href="/auth/signup" className="btn-primary text-sm">Get started free</Link>
+                <Link href="/auth/login" className="text-sm font-semibold text-[#1a2e5a] px-3 py-2 hover:bg-[#f4f6fb] rounded-lg">Sign in</Link>
+                <Link href="/auth/signup" className="hidden sm:inline-flex text-sm font-semibold bg-[#0f1c38] text-white px-4 py-2 rounded-lg hover:bg-[#1a2e5a]">Get started free</Link>
               </>
             )}
           </div>
@@ -178,65 +178,63 @@ export default function HomePage() {
 
       {/* ───── Hero ───── */}
       <section className="relative overflow-hidden bg-[#0f1c38] text-white">
-        {/* Background classroom/dashboard image with a dark overlay so text stays readable */}
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('/hero-classroom.png')" }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0f1c38]/85 via-[#0f1c38]/80 to-[#0f1c38]/92"/>
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#d4af37]/10 rounded-full blur-3xl -translate-y-20 translate-x-20"/>
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#243f7a]/40 rounded-full blur-3xl translate-y-20"/>
-        <div className="relative max-w-6xl mx-auto px-4 py-20 md:py-28 text-center">
-          <div className="flex flex-wrap items-center justify-center gap-3 mb-6">
-            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/15 rounded-full px-4 py-1.5 text-xs font-medium">
-              <span className="w-1.5 h-1.5 bg-[#d4af37] rounded-full"/> Made in Kenya for Kenyan schools
+        <div className="relative max-w-6xl mx-auto px-5 pt-12 pb-14 md:py-24 grid md:grid-cols-2 gap-10 md:gap-14 items-center">
+          <div>
+            <p className="text-[#d4af37] text-xs font-semibold uppercase tracking-[0.2em]">ZARODA School · Grade 1 to 12</p>
+            <div className="w-12 h-px bg-[#d4af37] mt-4"/>
+            <h1 className="font-serif text-[2.6rem] leading-[1.08] md:text-6xl font-semibold mt-5">
+              Run your entire school from <em className="text-[#d4af37]">one platform</em>
+            </h1>
+            <p className="text-white/75 text-lg leading-relaxed mt-5 max-w-xl">
+              Learners, CBC marks and report cards, fees with M-Pesa, AI professional records and parents, in one place.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3 mt-8">
+              <Link href="/auth/signup" className="inline-flex items-center justify-center gap-2 bg-[#d4af37] text-[#0f1c38] font-semibold px-7 py-3.5 rounded-lg hover:bg-[#f0d060] transition-colors">
+                Get started free <ArrowRight size={18}/>
+              </Link>
+              <Link href="/auth/login" className="inline-flex items-center justify-center border border-white/30 font-semibold px-7 py-3.5 rounded-lg hover:bg-white/10 transition-colors">
+                Sign in
+              </Link>
             </div>
-            <div className="inline-flex items-center gap-2 bg-[#d4af37]/15 border border-[#d4af37]/40 text-[#d4af37] text-sm font-bold px-4 py-1.5 rounded-full">
-              🎉 Your first term is FREE — no card needed
-            </div>
-            <Link href="/auth/signup-individual"
-              className="inline-flex items-center gap-2 bg-purple-500/15 border border-purple-400/40 text-purple-200 text-xs font-bold px-4 py-1.5 rounded-full hover:bg-purple-500/25 transition-colors">
-              <Sparkles size={12}/> GENERATE MY PROFESSIONAL RECORDS USING ZARODA AI — WITHOUT SCHOOL SIGNUP · FIRST SCHEME FREE
-            </Link>
-            <Link href="/retooling"
-              className="inline-flex items-center gap-2 bg-rose-500/15 border border-rose-400/40 text-rose-200 text-xs font-bold px-4 py-1.5 rounded-full hover:bg-rose-500/25 transition-colors">
-              <GraduationCap size={12}/> FREE TEACHER RETOOLING ARTICLES & VIDEOS — OPEN TO EVERYONE
-            </Link>
+            <p className="text-white/60 text-sm mt-5">Your first term is free · No card needed · Made in Kenya</p>
           </div>
-          <h1 className="text-[#d4af37] text-sm md:text-base font-bold tracking-wide mb-4">ZARODA School Management System</h1>
-          <h2 className="text-4xl md:text-6xl font-black leading-tight max-w-3xl mx-auto">
-            Run your entire school from <span className="text-[#d4af37]">one platform</span>
-          </h2>
-          <p className="text-white/60 text-lg mt-6 max-w-2xl mx-auto">
-            ZARODA School is the complete CBC/CBE school management system — academics, finance, AI-powered records, communication, library, sports, and discipline. All in one place.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center mt-9">
-            <Link href="/auth/signup" className="inline-flex items-center justify-center gap-2 bg-[#d4af37] text-[#0f1c38] font-bold px-7 py-3.5 rounded-xl hover:bg-[#f0d060] transition-all active:scale-95">
-              Get started free <ArrowRight size={18}/>
-            </Link>
-            <Link href="/auth/login" className="inline-flex items-center justify-center gap-2 border border-white/25 font-semibold px-7 py-3.5 rounded-xl hover:bg-white/10 transition-all">
-              Sign In
-            </Link>
+          <div className="relative">
+            <div className="absolute -inset-2 md:-inset-3 border border-[#d4af37]/50 rounded-2xl"/>
+            <img src="/hero-classroom.png" alt="A teacher and learners using ZARODA School" className="relative w-full aspect-[4/3] object-cover rounded-xl shadow-2xl"/>
           </div>
-          <p className="text-white/35 text-xs mt-4">No credit card required · Set up in minutes</p>
-
-          {/* Trust strip */}
-          <div className="flex flex-wrap justify-center gap-x-10 gap-y-4 mt-14 pt-10 border-t border-white/10">
+        </div>
+        <div className="border-t border-white/10">
+          <div className="max-w-6xl mx-auto px-5 py-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
             {TRUST.map(t => {
               const Icon = t.icon;
               return (
                 <div key={t.label} className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center">
-                    <Icon size={17} className="text-[#d4af37]"/>
-                  </div>
-                  <div className="text-left">
-                    <div className="text-sm font-semibold">{t.label}</div>
-                    <div className="text-xs text-white/40">{t.sub}</div>
-                  </div>
+                  <Icon size={18} className="text-[#d4af37] shrink-0"/>
+                  <div className="text-sm"><span className="font-semibold">{t.label}</span> <span className="text-white/55">· {t.sub}</span></div>
                 </div>
               );
             })}
           </div>
+        </div>
+        <div className="h-1" style={{ background: 'linear-gradient(90deg, #b38b22, #f6e08a 35%, #d4af37 60%, #f5820a 80%, #ffb057 100%)' }}/>
+      </section>
+
+      {/* ───── Free for teachers ───── */}
+      <section className="max-w-6xl mx-auto px-5 pt-16">
+        <p className="text-[#f5820a] font-semibold text-xs uppercase tracking-[0.2em] text-center">Free for every teacher</p>
+        <div className="grid md:grid-cols-2 gap-5 mt-6">
+          <Link href="/auth/signup-individual" className="group block rounded-xl border border-[#e3e6ee] bg-white p-6 hover:border-[#d4af37] transition-colors">
+            <Sparkles size={22} className="text-[#d4af37]"/>
+            <h3 className="font-serif text-2xl font-semibold text-[#1a2e5a] mt-3">Professional records with ZARODA AI</h3>
+            <p className="text-[#5d6577] mt-2">Schemes of work, lesson plans and notes in seconds. No school sign-up needed, and your first scheme is free.</p>
+            <span className="inline-flex items-center gap-1 text-sm font-semibold text-[#1a2e5a] mt-4 group-hover:underline">Make my records <ArrowRight size={15}/></span>
+          </Link>
+          <Link href="/retooling" className="group block rounded-xl border border-[#e3e6ee] bg-white p-6 hover:border-[#d4af37] transition-colors">
+            <GraduationCap size={22} className="text-[#d4af37]"/>
+            <h3 className="font-serif text-2xl font-semibold text-[#1a2e5a] mt-3">Teacher retooling</h3>
+            <p className="text-[#5d6577] mt-2">Articles and videos for CBC/CBE teaching, open to everyone.</p>
+            <span className="inline-flex items-center gap-1 text-sm font-semibold text-[#1a2e5a] mt-4 group-hover:underline">Start learning <ArrowRight size={15}/></span>
+          </Link>
         </div>
       </section>
 
@@ -244,7 +242,7 @@ export default function HomePage() {
       <section id="features" className="max-w-6xl mx-auto px-4 py-20">
         <div className="text-center mb-14">
           <p className="text-[#f5820a] font-bold text-sm uppercase tracking-widest mb-2">Everything included</p>
-          <h2 className="text-3xl md:text-4xl font-black text-[#1a2e5a]">One system. Every department.</h2>
+          <h2 className="text-3xl md:text-4xl font-serif font-semibold text-[#1a2e5a]">One system. Every department.</h2>
           <p className="text-[#7a82a8] mt-3 max-w-xl mx-auto">No more juggling spreadsheets and paper registers. ZARODA brings your whole school online.</p>
         </div>
 
@@ -271,7 +269,7 @@ export default function HomePage() {
         <div className="max-w-6xl mx-auto px-4">
           <div className="text-center mb-14">
             <p className="text-[#f5820a] font-bold text-sm uppercase tracking-widest mb-2">Finance &amp; Fees</p>
-            <h2 className="text-3xl md:text-4xl font-black text-[#1a2e5a]">From fee structure to financial statements</h2>
+            <h2 className="text-3xl md:text-4xl font-serif font-semibold text-[#1a2e5a]">From fee structure to financial statements</h2>
             <p className="text-[#7a82a8] mt-3 max-w-2xl mx-auto">
               Everything a bursar needs, in one place: set the fees, collect through M-Pesa, issue receipts, keep the books, and pay your staff. Fee collection and accounting are included in every school&apos;s plan; payroll is part of Pro.
             </p>
@@ -317,7 +315,7 @@ export default function HomePage() {
             <div className="inline-flex items-center gap-2 bg-purple-100 text-purple-700 rounded-full px-3 py-1 text-xs font-bold mb-4">
               <Sparkles size={12}/> POWERED BY ZARODA AI
             </div>
-            <h2 className="text-3xl font-black text-[#1a2e5a] leading-tight">Lesson planning that used to take hours, done in seconds</h2>
+            <h2 className="text-3xl font-serif font-semibold text-[#1a2e5a] leading-tight">Lesson planning that used to take hours, done in seconds</h2>
             <p className="text-[#7a82a8] mt-4 leading-relaxed">
               Teachers select a subject and grade, and ZARODA generates a full KICD-aligned Scheme of Work — complete with strands, sub-strands, learning outcomes, and key inquiry questions. Heads review and approve with one click.
             </p>
@@ -357,7 +355,7 @@ export default function HomePage() {
       <section id="pricing" className="max-w-5xl mx-auto px-4 py-20">
         <div className="text-center mb-14">
           <p className="text-[#f5820a] font-bold text-sm uppercase tracking-widest mb-2">Simple pricing</p>
-          <h2 className="text-3xl md:text-4xl font-black text-[#1a2e5a]">Pay per stream, per year</h2>
+          <h2 className="text-3xl md:text-4xl font-serif font-semibold text-[#1a2e5a]">Pay per stream, per year</h2>
           <div className="inline-flex items-center gap-2 bg-green-50 border border-green-300 text-green-700 text-sm font-bold px-4 py-2 rounded-full mt-4">
             🎉 Your first term is free — you pay nothing until it ends
           </div>
@@ -372,7 +370,7 @@ export default function HomePage() {
               <p className="text-xs text-[#7a82a8] mb-4">{p.grades}</p>
               <div className="flex items-end gap-1 mb-1">
                 <span className="text-sm font-semibold text-[#7a82a8]">KES</span>
-                <span className="text-4xl font-black text-[#1a2e5a]">{p.price}</span>
+                <span className="text-4xl font-serif font-semibold text-[#1a2e5a]">{p.price}</span>
               </div>
               <p className="text-xs text-[#7a82a8] mb-5">{p.per} · from Jan 2027</p>
               <Link href="/auth/signup" className="btn-primary w-full justify-center">Get started free</Link>
@@ -381,7 +379,7 @@ export default function HomePage() {
         </div>
 
         <div className="text-center mt-8 text-sm text-[#7a82a8]">
-          <span className="inline-flex items-center gap-1.5"><Check size={14} className="text-green-600"/> First term free</span>
+          <span className="inline-flex items-center gap-1.5"><Check size={14} className="text-green-600"/> Your first term is free</span>
         </div>
 
         {/* Essential vs Pro — a second, separate choice from the per-stream price
@@ -389,7 +387,7 @@ export default function HomePage() {
             per school that unlocks the deeper admin-facing modules. */}
         <div className="text-center mt-20 mb-10">
           <p className="text-[#f5820a] font-bold text-sm uppercase tracking-widest mb-2">Choose your depth</p>
-          <h2 className="text-3xl md:text-4xl font-black text-[#1a2e5a]">Essential or Pro</h2>
+          <h2 className="text-3xl md:text-4xl font-serif font-semibold text-[#1a2e5a]">Essential or Pro</h2>
           <p className="text-[#7a82a8] mt-3">Same per-stream price above either way. Pro adds one flat fee per school, per year — not per stream.</p>
         </div>
 
@@ -398,7 +396,7 @@ export default function HomePage() {
             <h3 className="font-bold text-[#1a2e5a]">Essential</h3>
             <p className="text-xs text-[#7a82a8] mb-4">Included in every school's subscription — no add-on needed</p>
             <div className="flex items-end gap-1 mb-5">
-              <span className="text-2xl font-black text-[#1a2e5a]">Included</span>
+              <span className="text-2xl font-serif font-semibold text-[#1a2e5a]">Included</span>
             </div>
             <ul className="space-y-2 mb-6">
               {PLAN_FEATURES.essential.map(f => (
@@ -416,7 +414,7 @@ export default function HomePage() {
             <p className="text-xs text-[#7a82a8] mb-4">Everything in Essential, plus the admin-facing modules</p>
             <div className="flex items-end gap-1 mb-1">
               <span className="text-sm font-semibold text-[#7a82a8]">+ KES</span>
-              <span className="text-4xl font-black text-[#1a2e5a]">4,500</span>
+              <span className="text-4xl font-serif font-semibold text-[#1a2e5a]">4,500</span>
             </div>
             <p className="text-xs text-[#7a82a8] mb-5">per school / year · flat fee, not per stream</p>
             <ul className="space-y-2 mb-6">
@@ -437,7 +435,7 @@ export default function HomePage() {
           <div className="max-w-6xl mx-auto px-4">
             <div className="text-center mb-14">
               <p className="text-[#f5820a] font-bold text-sm uppercase tracking-widest mb-2">In their words</p>
-              <h2 className="text-3xl md:text-4xl font-black text-[#1a2e5a]">What teachers and heads are saying</h2>
+              <h2 className="text-3xl md:text-4xl font-serif font-semibold text-[#1a2e5a]">What teachers and heads are saying</h2>
             </div>
             {testimonials.length > 3 ? (
               // Many testimonials — an endless auto-scrolling row reads better than a
@@ -502,7 +500,7 @@ export default function HomePage() {
       {/* ───── CTA ───── */}
       <section className="bg-[#1a2e5a] text-white">
         <div className="max-w-4xl mx-auto px-4 py-16 text-center">
-          <h2 className="text-3xl md:text-4xl font-black">Ready to bring your school online?</h2>
+          <h2 className="text-3xl md:text-4xl font-serif font-semibold">Ready to bring your school online?</h2>
           <p className="text-white/60 mt-3 max-w-lg mx-auto">Join Kenyan schools modernising how they manage academics, finance, and more.</p>
           <Link href="/auth/signup" className="inline-flex items-center gap-2 bg-[#d4af37] text-[#0f1c38] font-bold px-8 py-3.5 rounded-xl hover:bg-[#f0d060] transition-all active:scale-95 mt-7">
             Get started free <ArrowRight size={18}/>
@@ -530,7 +528,7 @@ export default function HomePage() {
               <li><a href="#features" className="hover:text-white">Features</a></li>
               <li><a href="#pricing" className="hover:text-white">Pricing</a></li>
               <li><Link href="/retooling" className="hover:text-white">Retooling</Link></li>
-              <li><Link href="/auth/signup" className="hover:text-white">First term free</Link></li>
+              <li><Link href="/auth/signup" className="hover:text-white">Your first term is free</Link></li>
               <li><Link href="/auth/login" className="hover:text-white">Sign In</Link></li>
               <li><Link href="/legal/privacy" className="hover:text-white">Privacy Policy</Link></li>
               <li><Link href="/legal/terms" className="hover:text-white">Terms of Service</Link></li>

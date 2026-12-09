@@ -87,7 +87,7 @@ export default function InstallPrompt() {
         {showIosHint ? (
           <p className="text-xs text-white/70 mt-0.5">Tap the Share icon, then "Add to Home Screen" — for one-tap access, offline-friendly loading, and no browser bar.</p>
         ) : (
-          <p className="text-xs text-white/70 mt-0.5">School, Sports, KSEF and Books in one app on your home screen.</p>
+          <p className="text-xs text-white/70 mt-0.5">School, Sports and Books in one app on your home screen.</p>
         )}
         {!showIosHint && (
           <button onClick={install} className="mt-2 text-xs font-bold bg-[#d4af37] text-[#0f1c38] px-3 py-1.5 rounded-lg">
