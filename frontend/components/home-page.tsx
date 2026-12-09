@@ -379,7 +379,7 @@ export default function HomePage() {
         </div>
 
         <div className="text-center mt-8 text-sm text-[#7a82a8]">
-          <span className="inline-flex items-center gap-1.5"><Check size={14} className="text-green-600"/> First term free</span>
+          <span className="inline-flex items-center gap-1.5"><Check size={14} className="text-green-600"/> Your first term is free</span>
         </div>
 
         {/* Essential vs Pro — a second, separate choice from the per-stream price
@@ -528,7 +528,7 @@ export default function HomePage() {
               <li><a href="#features" className="hover:text-white">Features</a></li>
               <li><a href="#pricing" className="hover:text-white">Pricing</a></li>
               <li><Link href="/retooling" className="hover:text-white">Retooling</Link></li>
-              <li><Link href="/auth/signup" className="hover:text-white">First term free</Link></li>
+              <li><Link href="/auth/signup" className="hover:text-white">Your first term is free</Link></li>
               <li><Link href="/auth/login" className="hover:text-white">Sign In</Link></li>
               <li><Link href="/legal/privacy" className="hover:text-white">Privacy Policy</Link></li>
               <li><Link href="/legal/terms" className="hover:text-white">Terms of Service</Link></li>
