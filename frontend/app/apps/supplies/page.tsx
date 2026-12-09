@@ -11,6 +11,13 @@ const SLUG = /^[a-z0-9][a-z0-9-]{0,79}$/i;
 
 type Supplier = { slug: string; name: string };
 type Found = { slug: string; name: string; pending: boolean };
+type Moved = { slug: string; name: string; result: 'moved' | 'wrong-pin' | 'locked' | 'taken' };
+const RESULT: Record<Moved['result'], string> = {
+  moved: 'Handed over',
+  'wrong-pin': 'Not moved: that PIN is not right',
+  locked: 'Not moved: too many wrong PINs, try in 15 minutes',
+  taken: 'Not moved: this supplier has the new phone on another school',
+};
 
 const load = (): Supplier[] => {
   try {
@@ -52,6 +59,14 @@ function Supplies() {
   const [pin, setPin] = useState('');
   const [finding, setFinding] = useState(false);
   const [findMsg, setFindMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [found, setFound] = useState<{ phone: string; suppliers: Found[] } | null>(null);
+  const [handing, setHanding] = useState(false);
+  const [pins, setPins] = useState<Record<string, string>>({});
+  const [newName, setNewName] = useState('');
+  const [newPhone, setNewPhone] = useState('');
+  const [newPin, setNewPin] = useState('');
+  const [sending, setSending] = useState(false);
+  const [handMsg, setHandMsg] = useState<{ ok: boolean; text: string; results?: Moved[] } | null>(null);
 
   const add = (slug: string, label?: string | null) => {
     const next = [{ slug, name: label?.trim() || nice(slug) }, ...load().filter((s) => s.slug !== slug)];
@@ -95,6 +110,9 @@ function Supplies() {
       const next = [...found.map((f) => ({ slug: f.slug.toLowerCase(), name: f.name })), ...kept.filter((k) => !found.some((f) => f.slug.toLowerCase() === k.slug))];
       save(next);
       setList(next);
+      setFound({ phone: phone.trim(), suppliers: found });
+      setPins(Object.fromEntries(found.map((f) => [f.slug, pin.trim()])));
+      setHandMsg(null);
       setPin('');
       const waiting = found.filter((f) => f.pending).map((f) => f.name);
       setFindMsg({
@@ -108,6 +126,41 @@ function Supplies() {
       setFindMsg({ ok: false, text: err instanceof Error ? err.message : 'Could not look up your suppliers.' });
     } finally {
       setFinding(false);
+    }
+  };
+
+  /** The school moves its sign-in at each supplier to a new contact person; ZARODA POS checks each supplier's own PIN. */
+  const handOver = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!found) return;
+    setSending(true);
+    setHandMsg(null);
+    try {
+      const res = await fetch('/zaroda-pos/hand-over', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          phone: found.phone,
+          contactName: newName.trim(),
+          newPhone: newPhone.trim(),
+          newPin,
+          accounts: found.suppliers.filter((f) => pins[f.slug]).map((f) => ({ slug: f.slug, pin: pins[f.slug] })),
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(Array.isArray(data?.message) ? data.message[0] : data?.message || 'Could not hand over. Try again.');
+      const results: Moved[] = data.results ?? [];
+      const left = results.filter((r) => r.result !== 'moved').length;
+      setHandMsg({
+        ok: true,
+        results,
+        text: `Done. ${newName.trim()} now signs in with ${newPhone.trim()} and the new PIN.${left ? ' For a supplier not moved, type its right PIN and try again, or ask it to change the phone on its side.' : ''}`,
+      });
+      setPins(Object.fromEntries(Object.entries(pins).map(([k, v]) => [k, results.some((r) => r.slug === k && r.result === 'moved') ? '' : v])));
+    } catch (err) {
+      setHandMsg({ ok: false, text: err instanceof Error ? err.message : 'Could not hand over.' });
+    } finally {
+      setSending(false);
     }
   };
 
@@ -158,6 +211,62 @@ function Supplies() {
             {finding ? 'Looking...' : 'Find my suppliers'}
           </button>
         </form>
+        {found && found.suppliers.length > 0 && (
+          <div className={`mt-4 rounded-xl border p-5 ${card}`}>
+            <div className="flex items-center justify-between gap-3">
+              <p className="font-semibold">Teacher transferred? Hand over to a new contact</p>
+              <button type="button" onClick={() => setHanding(!handing)} className="rounded-lg px-3 py-1.5 text-sm font-semibold" style={{ background: BRAND.gold, color: BRAND.navy }}>
+                {handing ? 'Close' : 'Hand over'}
+              </button>
+            </div>
+            {handing && (
+              <form onSubmit={handOver}>
+                <p className={`mt-2 text-sm ${soft}`}>
+                  Your orders and balances stay. Each supplier moves to the new phone when its own PIN is right, and each one is told. The old phone stops signing in.
+                </p>
+                <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                  <label className="block text-sm">
+                    New contact&apos;s name
+                    <input value={newName} onChange={(e) => setNewName(e.target.value)} className={input} required maxLength={80} />
+                  </label>
+                  <label className="block text-sm">
+                    New contact&apos;s phone
+                    <input value={newPhone} onChange={(e) => setNewPhone(e.target.value)} inputMode="tel" placeholder="07XX XXX XXX" className={input} required />
+                  </label>
+                  <label className="block text-sm">
+                    New PIN (4 to 6 digits)
+                    <input value={newPin} onChange={(e) => setNewPin(e.target.value.replace(/\D/g, '').slice(0, 6))} inputMode="numeric" type="password" autoComplete="new-password" minLength={4} className={input} required />
+                  </label>
+                </div>
+                <p className="mt-4 text-sm font-semibold">The PIN each supplier gave you</p>
+                <div className="mt-2 grid gap-3 sm:grid-cols-2">
+                  {found.suppliers.map((f) => {
+                    const r = handMsg?.results?.find((x) => x.slug === f.slug);
+                    return (
+                      <label key={f.slug} className="block text-sm">
+                        {f.name}
+                        <input
+                          value={pins[f.slug] ?? ''}
+                          onChange={(e) => setPins({ ...pins, [f.slug]: e.target.value.replace(/\D/g, '').slice(0, 6) })}
+                          inputMode="numeric"
+                          type="password"
+                          autoComplete="off"
+                          disabled={r?.result === 'moved'}
+                          className={input}
+                        />
+                        {r && <span className="mt-1 block text-xs" style={{ color: r.result === 'moved' ? undefined : BRAND.orange }}>{RESULT[r.result]}</span>}
+                      </label>
+                    );
+                  })}
+                </div>
+                {handMsg && <p className="mt-3 text-sm" style={{ color: handMsg.ok ? undefined : BRAND.orange }}>{handMsg.text}</p>}
+                <button type="submit" disabled={sending} className="mt-4 w-full rounded-lg py-3 font-semibold disabled:opacity-60" style={{ background: BRAND.navy, color: '#fff', border: dark ? `1px solid ${BRAND.gold}` : undefined }}>
+                  {sending ? 'Handing over...' : 'Hand over'}
+                </button>
+              </form>
+            )}
+          </div>
+        )}
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           {list.map((s) => (
             <div key={s.slug} className={`rounded-xl border p-5 shadow-lg ${card}`}>
