@@ -20,6 +20,11 @@ const nextConfig = {
         source:      '/api/v1/:path*',
         destination: `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000'}/api/v1/:path*`,
       },
+      // Supplies → Find my suppliers asks the ZARODA POS API, through this site so no CORS setting is needed there.
+      {
+        source:      '/zaroda-pos/find-suppliers',
+        destination: `${(process.env.ZARODA_POS_API_URL || 'https://api.zarodashop.com').replace(/\/+$/, '')}/school-auth/find-suppliers`,
+      },
     ];
   },
   // Tell browsers to use HTTPS only for this site (and its subdomains) for a year.
