@@ -25,6 +25,10 @@ const nextConfig = {
         source:      '/zaroda-pos/find-suppliers',
         destination: `${(process.env.ZARODA_POS_API_URL || 'https://api.zarodashop.com').replace(/\/+$/, '')}/school-auth/find-suppliers`,
       },
+      {
+        source:      '/zaroda-pos/hand-over',
+        destination: `${(process.env.ZARODA_POS_API_URL || 'https://api.zarodashop.com').replace(/\/+$/, '')}/school-auth/hand-over`,
+      },
     ];
   },
   // Tell browsers to use HTTPS only for this site (and its subdomains) for a year.
