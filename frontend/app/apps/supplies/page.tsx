@@ -10,6 +10,7 @@ const KEY = 'zaroda-school-suppliers';
 const SLUG = /^[a-z0-9][a-z0-9-]{0,79}$/i;
 
 type Supplier = { slug: string; name: string };
+type Found = { slug: string; name: string; pending: boolean };
 
 const load = (): Supplier[] => {
   try {
@@ -47,6 +48,10 @@ function Supplies() {
   const [link, setLink] = useState('');
   const [name, setName] = useState('');
   const [error, setError] = useState('');
+  const [phone, setPhone] = useState('');
+  const [pin, setPin] = useState('');
+  const [finding, setFinding] = useState(false);
+  const [findMsg, setFindMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
   const add = (slug: string, label?: string | null) => {
     const next = [{ slug, name: label?.trim() || nice(slug) }, ...load().filter((s) => s.slug !== slug)];
@@ -72,6 +77,40 @@ function Supplies() {
     setName('');
     setError('');
   };
+  /** Every supplier that registered this phone, proved by the PIN of any one of them (checked by ZARODA POS). */
+  const find = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setFinding(true);
+    setFindMsg(null);
+    try {
+      const res = await fetch('/zaroda-pos/find-suppliers', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: phone.trim(), pin: pin.trim() }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(Array.isArray(data?.message) ? data.message[0] : data?.message || 'Could not look up your suppliers. Try again.');
+      const found: Found[] = (data.suppliers ?? []).filter((s: Found) => SLUG.test(s?.slug));
+      const kept = load();
+      const next = [...found.map((f) => ({ slug: f.slug.toLowerCase(), name: f.name })), ...kept.filter((k) => !found.some((f) => f.slug.toLowerCase() === k.slug))];
+      save(next);
+      setList(next);
+      setPin('');
+      const waiting = found.filter((f) => f.pending).map((f) => f.name);
+      setFindMsg({
+        ok: true,
+        text:
+          `Found ${found.length} supplier${found.length === 1 ? '' : 's'}.` +
+          (waiting.length ? ` Still waiting for approval: ${waiting.join(', ')}.` : '') +
+          ' A supplier missing? It has your school under another phone number: ask it to change the phone, or paste its link below.',
+      });
+    } catch (err) {
+      setFindMsg({ ok: false, text: err instanceof Error ? err.message : 'Could not look up your suppliers.' });
+    } finally {
+      setFinding(false);
+    }
+  };
+
   const remove = (slug: string) => {
     const next = list.filter((s) => s.slug !== slug);
     save(next);
@@ -99,6 +138,26 @@ function Supplies() {
           Order books, uniforms, food and stationery on account from your school&apos;s suppliers: their price list, your LPO, deliveries, invoices and statement. Each supplier
           gives your school its own phone and PIN sign-in.
         </p>
+        <form onSubmit={find} className={`mt-5 rounded-xl border p-5 ${card}`}>
+          <p className="font-semibold">Find my suppliers</p>
+          <p className={`mt-1 text-sm ${soft}`}>
+            Already buying from suppliers on ZARODA? Type the phone number they have for your school and the PIN from any one of them. Every supplier with that number appears here.
+          </p>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            <label className="block text-sm">
+              School phone number
+              <input value={phone} onChange={(e) => setPhone(e.target.value)} inputMode="tel" autoComplete="tel" placeholder="07XX XXX XXX" className={input} required />
+            </label>
+            <label className="block text-sm">
+              PIN from one supplier
+              <input value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, '').slice(0, 6))} inputMode="numeric" type="password" autoComplete="off" className={input} required />
+            </label>
+          </div>
+          {findMsg && <p className="mt-2 text-sm" style={{ color: findMsg.ok ? undefined : BRAND.orange }}>{findMsg.text}</p>}
+          <button type="submit" disabled={finding} className="mt-4 w-full rounded-lg py-3 font-semibold disabled:opacity-60" style={{ background: BRAND.navy, color: '#fff', border: dark ? `1px solid ${BRAND.gold}` : undefined }}>
+            {finding ? 'Looking...' : 'Find my suppliers'}
+          </button>
+        </form>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           {list.map((s) => (
             <div key={s.slug} className={`rounded-xl border p-5 shadow-lg ${card}`}>
@@ -118,8 +177,8 @@ function Supplies() {
         </div>
         {list.length === 0 && (
           <p className={`mt-2 rounded-xl border p-4 text-sm ${card}`}>
-            No suppliers yet. Open the ordering link your supplier sent you (WhatsApp, SMS or the QR code on their poster) and tap <b>Add to ZARODA SCHOOL app</b>, or paste the
-            link below.
+            No suppliers on this phone yet. Use <b>Find my suppliers</b> above, open the ordering link a supplier sent you (WhatsApp, SMS or the QR code on their poster) and tap{' '}
+            <b>Add to ZARODA SCHOOL app</b>, or paste the link below.
           </p>
         )}
         <form onSubmit={submit} className={`mt-6 rounded-xl border p-5 ${card}`}>
