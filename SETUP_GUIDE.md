@@ -329,4 +329,4 @@ The following require API keys in `.env`:
 
 ---
 
-*ZARODA Solutions · www.zarodasolutions.app · +254 781 230 805*
+*ZARODA Solutions · www.zarodasolutions.app · WhatsApp +254 781 230 805 · Call +254 724 282 065*
