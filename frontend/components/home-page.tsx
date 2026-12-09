@@ -196,7 +196,7 @@ export default function HomePage() {
                 Sign in
               </Link>
             </div>
-            <p className="text-white/60 text-sm mt-5">First term free · No card needed · Made in Kenya</p>
+            <p className="text-white/60 text-sm mt-5">Your first term is free · No card needed · Made in Kenya</p>
           </div>
           <div className="relative">
             <div className="absolute -inset-2 md:-inset-3 border border-[#d4af37]/50 rounded-2xl"/>
