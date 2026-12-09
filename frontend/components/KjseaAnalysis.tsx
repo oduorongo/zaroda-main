@@ -90,13 +90,14 @@ export default function KjseaAnalysis() {
       let y = M;   // page 1 opens with the letterhead section itself
 
       for (const sec of Array.from(root.querySelectorAll<HTMLElement>('[data-pdf-section]'))) {
+        sec.scrollTop = 0;   // the mark list scrolls on screen; measure it from the top
         const width = Math.max(sec.scrollWidth, sec.offsetWidth);
         const canvas: HTMLCanvasElement = await html2canvas(sec, {
           scale: SCALE, backgroundColor: '#ffffff', useCORS: true, width, windowWidth: Math.max(1280, width + 64),
           ignoreElements: (el: Element) => el.hasAttribute?.('data-pdf-ignore'),
           onclone: (doc: Document, el: HTMLElement) => {
             doc.documentElement.classList.remove('dark');      // always print light
-            el.style.overflow = 'visible'; el.style.width = `${width}px`; el.style.boxShadow = 'none';
+            el.style.overflow = 'visible'; el.style.maxHeight = 'none'; el.style.width = `${width}px`; el.style.boxShadow = 'none';
           },
         });
         // Where rows start (canvas pixels), so a long table is split between rows, never through one.
@@ -349,10 +350,10 @@ export default function KjseaAnalysis() {
             ))}
           </div>
 
-          {/* Mark list */}
-          <div className="card p-0 overflow-x-auto" data-pdf-section>
+          {/* Mark list. It scrolls inside its own box so the subject codes stay in view down a long list. */}
+          <div className="card p-0 overflow-x-auto overflow-y-auto max-h-[75vh] kjsea-marklist" data-pdf-section>
             <table className="w-full text-sm">
-              <thead className="bg-surface-2">
+              <thead className="bg-surface-2 sticky top-0 z-10" style={{ boxShadow: '0 1px 0 var(--border)' }}>
                 <tr>
                   <th className={th}>#</th><th className={th}>Candidate</th><th className={th}>Adm</th><th className={th}>G</th>
                   {columns.map(c => <th key={c.key} className={`${th} text-center`} title={c.name}><CodeHead code={c.label} abbr={c.abbr} /></th>)}
