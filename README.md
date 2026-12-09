@@ -86,5 +86,6 @@ ZARODA/
 ## Support
 
 - WhatsApp: +254 781 230 805
+- Calls: +254 724 282 065
 - Email: support@zarodasolutions.app
 - Website: www.zarodaschool.com

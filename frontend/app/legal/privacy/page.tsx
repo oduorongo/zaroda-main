@@ -245,7 +245,8 @@ export default function PrivacyPage() {
       <p>
         ZARODA Solutions<br />
         <a href="mailto:support@zarodasolutions.app">support@zarodasolutions.app</a><br />
-        +254 781 230 805
+        <a href="https://wa.me/254781230805">WhatsApp +254 781 230 805</a><br />
+        <a href="tel:+254724282065">Call +254 724 282 065</a>
       </p>
     </>
   );

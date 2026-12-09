@@ -25,7 +25,8 @@ export default function LegalLayout({ children }: { children: React.ReactNode })
       <footer className="bg-[#0f1c38] text-white/60">
         <div className="max-w-3xl mx-auto px-5 py-8 text-sm">
           ZARODA Solutions · <a href="mailto:support@zarodasolutions.app" className="hover:text-white">support@zarodasolutions.app</a> ·{' '}
-          <a href="tel:+254781230805" className="hover:text-white">+254 781 230 805</a>
+          <a href="https://wa.me/254781230805" target="_blank" rel="noopener noreferrer" className="hover:text-white">WhatsApp +254 781 230 805</a> ·{' '}
+          <a href="tel:+254724282065" className="hover:text-white">Call +254 724 282 065</a>
         </div>
       </footer>
 

@@ -17,8 +17,8 @@ const MODULES = [
   { icon: DollarSign,    title: 'Finance & Fees',       desc: 'Fee structures by vote head, invoices and receipts, M-Pesa collection with auto-reconciliation, a full cash book and ledger, expenses, and payroll with statutory deductions. See everything below.', color: 'bg-green-600' },
   { icon: Sparkles,      title: 'AI Professional Records', desc: 'Generate KICD-aligned Schemes of Work, Lesson Plans, and Lesson Notes in seconds, powered by ZARODA AI. HOI approval built in.', color: 'bg-purple-600' },
   { icon: MessageSquare, title: 'Communication',        desc: 'SMS via Africa\'s Talking, email, WhatsApp, and push notifications. Personalised bulk fee reminders to parents.', color: 'bg-blue-600' },
-  { icon: Library,       title: 'Library',              desc: 'Full catalogue with barcode borrowing and returns.', color: 'bg-cyan-600' },
-  { icon: Trophy,        title: 'Sports & Championships', desc: 'School teams, AI talent analytics, and a bridge to ZARODA Sports for cross-school championships — free.', color: 'bg-amber-500' },
+  { icon: Library,       title: 'Library',              desc: 'Full catalogue with borrowing, returns and late-return reminders.', color: 'bg-cyan-600' },
+  { icon: Trophy,        title: 'Sports & Championships', desc: 'School teams, athlete profiles, and a bridge to ZARODA Sports for cross-school championships — free.', color: 'bg-amber-500' },
   { icon: Scale,         title: 'Discipline & Guidance', desc: 'Incident recording, confidential counselling, behaviour assessments, and QASO-ready reports.', color: 'bg-red-500' },
   { icon: Zap,           title: 'Easy Self-Onboarding', desc: 'No IT team needed — a class teacher can onboard a single stream and start enjoying the service in minutes. The rest of the school follows at its own pace.', color: 'bg-[#f5820a]' },
 ];
@@ -537,7 +537,10 @@ export default function HomePage() {
           <div>
             <h4 className="text-white font-semibold text-sm mb-3">Get in touch</h4>
             <a href="https://wa.me/254781230805" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm hover:text-white mb-2">
-              <Phone size={14}/> +254 781 230 805
+              <MessageSquare size={14}/> WhatsApp +254 781 230 805
+            </a>
+            <a href="tel:+254724282065" className="flex items-center gap-2 text-sm hover:text-white mb-2">
+              <Phone size={14}/> Call +254 724 282 065
             </a>
             <p className="text-sm">support@zarodasolutions.app</p>
             <p className="text-sm">www.zarodaschool.com</p>

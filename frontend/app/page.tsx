@@ -18,7 +18,7 @@ const jsonLd = {
   publisher: {
     '@type': 'Organization',
     name: 'ZARODA Solutions',
-    telephone: '+254781230805',
+    telephone: '+254724282065',
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Ongo Place, Uriri Center',
