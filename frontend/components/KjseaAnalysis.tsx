@@ -40,6 +40,7 @@ const loadScript = (src: string) => new Promise<void>((resolve, reject) => {
 });
 /** Figures are shown as whole numbers; ranks and levels are still worked out from the exact values. */
 const fmt = (n: number | null) => n === null || Number.isNaN(n) ? '—' : String(Math.round(n));
+const fmt2 = (n: number | null) => n === null || Number.isNaN(n) ? '—' : n.toFixed(2);
 
 export default function KjseaAnalysis() {
   const thisYear = new Date().getFullYear();
@@ -75,7 +76,7 @@ export default function KjseaAnalysis() {
       const JsPDF = (window as any).jspdf?.jsPDF;
       if (!html2canvas || !JsPDF) throw new Error('PDF tools could not load');
 
-      const pdf = new JsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4' });
+      const pdf = new JsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4', compress: true });
       const pageW = pdf.internal.pageSize.getWidth(), pageH = pdf.internal.pageSize.getHeight(), M = 24;
       const TOP = M + 30;                // content starts below the page title
       const BOTTOM = pageH - M - 16;     // and ends above the footer
@@ -115,7 +116,8 @@ export default function KjseaAnalysis() {
           const slice = document.createElement('canvas');
           slice.width = canvas.width; slice.height = Math.max(1, Math.ceil(to - from));
           slice.getContext('2d')!.drawImage(canvas, 0, from, canvas.width, to - from, 0, 0, canvas.width, to - from);
-          pdf.addImage(slice.toDataURL('image/png'), 'PNG', M, y, canvas.width * ptPerPx, (to - from) * ptPerPx);
+          // JPEG on a white page keeps a filled mark list to a few hundred KB a page; PNG made it tens of MB.
+          pdf.addImage(slice.toDataURL('image/jpeg', 0.85), 'JPEG', M, y, canvas.width * ptPerPx, (to - from) * ptPerPx, undefined, 'FAST');
           y += (to - from) * ptPerPx;
         };
         // A new page only when the section would then fit whole. One longer than a page (the mark list)
@@ -283,6 +285,14 @@ export default function KjseaAnalysis() {
     } finally { setSaving(false); }
   };
 
+  // Each column's learning area mean, and its position among the learning areas (equal means share a position).
+  const columnMeans = columns.map(c => {
+    const codes = c.key === 'RE' ? reInUse : [c.key];
+    const vals = sat.flatMap(r => codes.map(k => r.pts[k]).filter(v => v != null));
+    return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
+  });
+  const columnRanks = columnMeans.map(m => m === null ? null : 1 + columnMeans.filter(o => o !== null && o > m).length);
+
   const cellValue = (r: typeof results[number], key: string) => key === 'RE' ? RE_CODES.map(c => r.pts[c]).find(v => v != null) : r.pts[key];
   const th = 'px-2 py-1.5 text-left font-semibold text-theme-heading whitespace-nowrap';
   const td = 'px-2 py-1.5 whitespace-nowrap';
@@ -404,15 +414,16 @@ export default function KjseaAnalysis() {
               <tfoot className="bg-surface-2 font-semibold">
                 <tr style={{ borderTop: '1px solid var(--border)' }}>
                   <td className={td} colSpan={4}>Learning area mean</td>
-                  {columns.map(c => {
-                    const codes = c.key === 'RE' ? reInUse : [c.key];
-                    const vals = sat.flatMap(r => codes.map(k => r.pts[k]).filter(v => v != null));
-                    return <td key={c.key} className={`${td} text-center`}>{vals.length ? fmt(vals.reduce((a, b) => a + b, 0) / vals.length) : '—'}</td>;
-                  })}
+                  {columns.map((c, i) => <td key={c.key} className={`${td} text-center`}>{fmt2(columnMeans[i])}</td>)}
                   <td className={`${td} text-center`}>{sat.length ? fmt(sat.reduce((a, r) => a + r.total, 0) / sat.length) : '—'}</td>
                   <td className={`${td} text-center`}>{fmt(schoolPct)}</td>
                   <td className={td}></td>
                   <td className={`${td} text-center`}>{fmt(schoolMean)}</td>
+                </tr>
+                <tr style={{ borderTop: '1px solid var(--border)' }}>
+                  <td className={td} colSpan={4}>Learning area rank</td>
+                  {columns.map((c, i) => <td key={c.key} className={`${td} text-center`}>{columnRanks[i] ?? '—'}</td>)}
+                  <td className={td} colSpan={4}></td>
                 </tr>
                 {/* Subject names under the totals, as on the KJSEA analysis sheet. */}
                 <tr style={{ borderTop: '1px solid var(--border)' }}>
@@ -442,7 +453,7 @@ export default function KjseaAnalysis() {
                   <span className="w-20 font-semibold text-theme-heading">{s.code} <span className="text-xs font-medium text-theme-muted">{ABBR[s.code]}</span></span>
                   <span className="w-44 truncate text-theme-muted hidden sm:inline">{nameOf(s.code)}</span>
                   <div className="flex-1 h-2.5 rounded bg-surface-2 overflow-hidden"><div className="h-full rounded bg-[#1a2e5a]" style={{ width: `${((s.mean || 0) / 8) * 100}%` }} /></div>
-                  <span className="w-16 text-right font-semibold">{fmt(s.mean)}</span>
+                  <span className="w-16 text-right font-semibold">{fmt2(s.mean)}</span>
                 </div>
               ))}
             </div>
