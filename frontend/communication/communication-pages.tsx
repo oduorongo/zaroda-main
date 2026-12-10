@@ -83,7 +83,7 @@ const PRIORITY_BADGE: Record<string, string> = {
 };
 const CATEGORY_ICONS: Record<string, string> = {
   general:'📢', academic:'📚', finance:'💰', sports:'🏆',
-  health:'🏥', event:'🎉', emergency:'🚨', retooling:'🔧',
+  health:'🏥', event:'📅', emergency:'🚨', retooling:'🔧',
 };
 
 export default function AnnouncementsPage() {
