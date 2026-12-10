@@ -22,7 +22,7 @@ import { linkedChildIds } from '../common/parent-children';
 import { enqueueEmails, processEmailQueue, emailQueueDailyLimit, sentInLast24h, EmailQueueService } from '../common/email-queue';
 import { schoolNameSimilarity } from '../common/school-similarity';
 import { PdfExportService } from '../common/pdf-export.service';
-import { assertStreamsWritable } from '../common/subscription';
+import { assertStreamsWritable, ensureBillingTables } from '../common/subscription';
 import { safeEqual, escapeHtml, encryptSecret, decryptSecret, generateTempPassword, safeImageSrc } from '../common/security';
 import { revokeSessions } from '../common/sessions';
 import { schoolYearOr } from '../common/school-year';
@@ -8301,8 +8301,11 @@ class AdminController {
   @Get('subscription-payments')
   async listSubscriptionPayments(@Request() req: any) {
     if (!this.isOwner(req)) return { error: 'forbidden', payments: [] };
+    await ensureBillingTables(this.ds);
     const rows = await this.ds.query(
       `SELECT p.id, p.amount, p.status, p.receipt_number AS "receiptNumber", p.mpesa_receipt AS "mpesaReceipt",
+              COALESCE(p.method, 'mpesa') AS method, p.cheque_number AS "chequeNumber", p.cheque_bank AS "chequeBank",
+              p.cheque_date::text AS "chequeDate", p.bounce_reason AS "bounceReason", p.tenant_id::text AS "tenantId",
               p.streams_primary_js AS "streamsPrimaryJs", p.streams_senior AS "streamsSenior",
               p.description, p.created_at AS "createdAt", p.paid_at AS "paidAt",
               t.name AS "schoolName", t.subscription_paid_until AS "paidUntil"
