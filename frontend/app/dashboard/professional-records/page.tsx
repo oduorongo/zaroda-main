@@ -587,7 +587,7 @@ export default function ProfessionalRecordsPage() {
         {canGenerate && !openScheme && (
           <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             {firstSchemeFree && (
-              <span className="text-[11px] font-bold bg-green-100 text-green-700 px-2.5 py-1.5 rounded-xl">🎉 First scheme free</span>
+              <span className="text-[11px] font-bold bg-green-100 text-green-700 px-2.5 py-1.5 rounded-xl">First scheme free</span>
             )}
             <div className="text-center rounded-xl px-3 py-1.5 bg-[#1a2e5a] text-white">
               <div className="text-[10px] text-[#d4af37] uppercase tracking-wide leading-none">Wallet</div>

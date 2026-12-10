@@ -357,7 +357,7 @@ export default function HomePage() {
           <p className="text-[#f5820a] font-bold text-sm uppercase tracking-widest mb-2">Simple pricing</p>
           <h2 className="text-3xl md:text-4xl font-serif font-semibold text-[#1a2e5a]">Pay per stream, per year</h2>
           <div className="inline-flex items-center gap-2 bg-green-50 border border-green-300 text-green-700 text-sm font-bold px-4 py-2 rounded-full mt-4">
-            🎉 Your first term is free — you pay nothing until it ends
+            Your first term is free — you pay nothing until it ends
           </div>
           <p className="text-[#7a82a8] mt-3">The prices below apply after your free first term.</p>
         </div>
