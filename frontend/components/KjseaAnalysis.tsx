@@ -76,7 +76,7 @@ export default function KjseaAnalysis() {
       const JsPDF = (window as any).jspdf?.jsPDF;
       if (!html2canvas || !JsPDF) throw new Error('PDF tools could not load');
 
-      const pdf = new JsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4' });
+      const pdf = new JsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4', compress: true });
       const pageW = pdf.internal.pageSize.getWidth(), pageH = pdf.internal.pageSize.getHeight(), M = 24;
       const TOP = M + 30;                // content starts below the page title
       const BOTTOM = pageH - M - 16;     // and ends above the footer
@@ -116,7 +116,8 @@ export default function KjseaAnalysis() {
           const slice = document.createElement('canvas');
           slice.width = canvas.width; slice.height = Math.max(1, Math.ceil(to - from));
           slice.getContext('2d')!.drawImage(canvas, 0, from, canvas.width, to - from, 0, 0, canvas.width, to - from);
-          pdf.addImage(slice.toDataURL('image/png'), 'PNG', M, y, canvas.width * ptPerPx, (to - from) * ptPerPx);
+          // JPEG on a white page keeps a filled mark list to a few hundred KB a page; PNG made it tens of MB.
+          pdf.addImage(slice.toDataURL('image/jpeg', 0.85), 'JPEG', M, y, canvas.width * ptPerPx, (to - from) * ptPerPx, undefined, 'FAST');
           y += (to - from) * ptPerPx;
         };
         // A new page only when the section would then fit whole. One longer than a page (the mark list)
