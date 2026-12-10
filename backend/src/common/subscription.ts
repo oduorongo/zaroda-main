@@ -117,6 +117,14 @@ async function createBillingTables(ds: DataSource) {
     ['paid_at', 'timestamptz'],
     ['updated_at', 'timestamptz DEFAULT NOW()'],
     ['is_test', 'boolean DEFAULT false'],
+    // Cheques: recorded by ZARODA when one arrives, 'pending' until it clears ('success') or bounces ('failed').
+    ['method', "text DEFAULT 'mpesa'"],
+    ['cheque_number', 'text'],
+    ['cheque_bank', 'text'],
+    ['cheque_date', 'date'],
+    ['bounce_reason', 'text'],
+    ['recorded_by', 'uuid'],
+    ['settled_by', 'uuid'],
   ];
   for (const [name, type] of cols) {
     await ds.query(`ALTER TABLE subscription_payments ADD COLUMN IF NOT EXISTS ${name} ${type}`).catch(() => null);

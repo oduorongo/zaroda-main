@@ -28,6 +28,10 @@ function StatusPill({ status, coverEnd, graceEndsOn }: { status: string; coverEn
   return <span className={`${base} bg-surface-2 text-theme-muted`}>No learners · not charged</span>;
 }
 
+const statusText = (r: any) => r.method === 'cheque'
+  ? ({ pending: 'awaiting clearance', success: 'cleared', failed: 'bounced' } as Record<string, string>)[r.status] || r.status
+  : r.status;
+
 export default function SubscriptionPage() {
   const [summary, setSummary] = useState<any>(null);
   const [receipts, setReceipts] = useState<any[]>([]);
@@ -212,6 +216,21 @@ export default function SubscriptionPage() {
           )}
         </div>
 
+        <div className="card p-5 space-y-2">
+          <h3 className="font-bold text-theme-heading text-sm">Paying by cheque?</h3>
+          <p className="text-sm text-theme-muted">
+            Make the cheque payable to <b className="text-theme-heading">{summary.chequePayee || 'ZARODA SOLUTIONS'}</b> for the total of the streams it pays for,
+            and write your school&apos;s name{openInvoices.length > 0 ? ' and the invoice number' : ''} on the back. ZARODA records it when it arrives and
+            renews the streams once it clears, about 3 to 5 working days; you then get the receipt by email. Until it clears, the usual
+            grace and read-only dates still apply, so send it early. Questions: <a href="mailto:support@zarodasolutions.app?subject=Cheque%20payment" className="underline">support@zarodasolutions.app</a>.
+          </p>
+          {(summary.pendingCheques || []).map((c: any) => (
+            <p key={c.id} className="text-xs text-amber-800 bg-amber-50 rounded-lg px-3 py-2">
+              Cheque {c.chequeNumber}{c.chequeBank ? ` (${c.chequeBank})` : ''} for {ksh(c.amount)} is waiting to clear. Paying the same streams with M-Pesa as well would add a second year.
+            </p>
+          ))}
+        </div>
+
         {invoices.length > 0 && (
           <div className="card p-4">
             <h3 className="font-bold text-theme-heading mb-3 text-sm">
@@ -246,7 +265,10 @@ export default function SubscriptionPage() {
                 <div key={r.id} className="flex items-center justify-between py-2 text-sm">
                   <div>
                     <div className="text-theme-heading">{ksh(r.amount)}</div>
-                    <div className="text-xs text-theme-muted">{r.createdAt ? new Date(r.createdAt).toLocaleDateString('en-KE') : ''} · {r.status}</div>
+                    <div className="text-xs text-theme-muted">
+                      {r.createdAt ? new Date(r.createdAt).toLocaleDateString('en-KE') : ''} · {r.method === 'cheque' ? `Cheque ${r.chequeNumber} · ` : ''}{statusText(r)}
+                      {r.bounceReason ? ` (${r.bounceReason})` : ''}
+                    </div>
                   </div>
                   {r.status === 'success' ? (
                     <button onClick={() => printHtml(`/billing/subscription/receipt/${r.id}/html`, r.id)}
@@ -254,7 +276,7 @@ export default function SubscriptionPage() {
                       View receipt
                     </button>
                   ) : (
-                    <span className="text-xs text-theme-muted capitalize">{r.status}</span>
+                    <span className="text-xs text-theme-muted capitalize">{statusText(r)}</span>
                   )}
                 </div>
               ))}
