@@ -6,8 +6,9 @@
 // marks when a teacher can't — without the unusable wide grid on a phone.
 'use client';
 import { useState, useEffect, useMemo } from 'react';
-import { Save, Loader2, Calculator, User, BookOpen, Printer, Download } from 'lucide-react';
+import { Save, Loader2, Calculator, User, BookOpen, Printer, Download, CloudDownload } from 'lucide-react';
 import apiClient from '@/lib/api/client';
+import { cachedGet, keepTeacherPages, postOrQueue, withQueuedMarks } from '@/lib/offline/api';
 import { useAuth } from '@/lib/hooks/useAuth';
 import { percentToLevel, learningAreasFor, mergeRubricAreas, matchLearningArea, levelsFor, isSeniorScale } from '@/lib/cbc/constants';
 import { LearnerSearch, matchesLearner } from '@/components/LearnerSearch';
@@ -72,7 +73,7 @@ export default function AdminEnterMarksPage() {
   const [paperConfig, setPaperConfig] = useState<Record<string, { paperCount: number; paper1Max?: number; paper2Max?: number }>>({});
   const loadPaperConfig = () => {
     if (!stream?.gradeLevel) { setPaperConfig({}); return; }
-    apiClient.get('/academic/subject-paper-config', { params: { gradeLevel: stream.gradeLevel } })
+    cachedGet('/academic/subject-paper-config', { gradeLevel: stream.gradeLevel })
       .then(r => setPaperConfig(r.data || {})).catch(() => setPaperConfig({}));
   };
   useEffect(loadPaperConfig, [stream?.gradeLevel]);
@@ -83,16 +84,16 @@ export default function AdminEnterMarksPage() {
   // later missing one paper's score. Silent — doesn't block or report the marks save.
   const persistPaperMax = (learningArea: string, max1: number, max2: number) => {
     if (!stream?.gradeLevel || !max1 || !max2) return;
-    apiClient.post('/academic/subject-paper-config', {
+    postOrQueue('/academic/subject-paper-config', {
       gradeLevel: stream.gradeLevel, learningArea, paperCount: 2, paper1Max: max1, paper2Max: max2,
-    }).then(loadPaperConfig).catch(() => {});
+    }, `${learningArea} paper totals`).then(loadPaperConfig).catch(() => {});
   };
 
   // Built-in list plus any area the school (or platform) added to the rubric for this grade.
   const [rubricAreas, setRubricAreas] = useState<string[]>([]);
   useEffect(() => {
     if (!stream?.gradeLevel) { setRubricAreas([]); return; }
-    apiClient.get('/assessment/learning-areas', { params: { gradeLevel: stream.gradeLevel } })
+    cachedGet('/assessment/learning-areas', { gradeLevel: stream.gradeLevel })
       .then(r => setRubricAreas((Array.isArray(r.data) ? r.data : []).map((x: any) => x.learningArea).filter(Boolean)))
       .catch(() => setRubricAreas([]));
   }, [stream?.gradeLevel]);
@@ -106,8 +107,8 @@ export default function AdminEnterMarksPage() {
     if (!user) return;
     const seesAll = (user.role === 'super_admin');
     Promise.all([
-      apiClient.get('/academic/streams'),
-      apiClient.get(`/academic/teachers/${user.id}/stream-subjects`).catch(() => ({ data: [] })),
+      cachedGet('/academic/streams'),
+      cachedGet(`/academic/teachers/${user.id}/stream-subjects`).catch(() => ({ data: [] })),
     ]).then(([r, ss]) => {
       const all = r.data || [];
       const assignedIds = new Set<string>((ss.data || []).map((row: any) => String(row.streamId)));
@@ -118,7 +119,7 @@ export default function AdminEnterMarksPage() {
       const s = (user.streamId && list.find((x: any) => x.id === user.streamId)) || list[0];
       if (s) setStreamId(s.id);
     }).catch(() => {});
-    apiClient.get('/academic/exams').then(r => setExams(r.data || [])).catch(() => {});
+    cachedGet('/academic/exams').then(r => setExams(r.data || [])).catch(() => {});
   }, [user]);
 
   useEffect(() => {
@@ -133,7 +134,7 @@ export default function AdminEnterMarksPage() {
   useEffect(() => {
     if (!streamId) return;
     setLoading(true);
-    apiClient.get(`/academic/streams/${streamId}/learners`)
+    cachedGet(`/academic/streams/${streamId}/learners`)
       .then(r => { setLearners(r.data || []); if (r.data?.[0]) setLearnerId(r.data[0].id); })
       .catch(() => setLearners([]))
       .finally(() => setLoading(false));
@@ -149,8 +150,8 @@ export default function AdminEnterMarksPage() {
   const loadExisting = async () => {
     if (!streamId || !examId) { setSavedMap({}); setSavedPaperMap({}); return; }
     try {
-      const r = await apiClient.get('/academic/assessment-results/raw', { params: { streamId, term, examId } });
-      const rows = r.data || [];
+      const r = await cachedGet('/academic/assessment-results/raw', { streamId, term, examId });
+      const rows = await withQueuedMarks(r.data || [], { streamId, term, examId });
       const map: Record<string, Record<string, string>> = {};
       const paperMap: Record<string, Record<string, { p1?: { raw: string; max: string }; p2?: { raw: string; max: string } }>> = {};
       for (const row of rows) {
@@ -258,9 +259,11 @@ export default function AdminEnterMarksPage() {
     if (!records.length) { toast.error('Enter at least one mark'); return; }
     setSaving(true);
     try {
-      await apiClient.post('/academic/assessment-results/bulk', { records });
+      const { queued } = await postOrQueue('/academic/assessment-results/bulk', { records }, `${area} marks, ${stream?.name || 'class'}`);
       if (paperMode) persistPaperMax(area, areaMaxP1Num, areaMaxP2Num);
-      toast.success(`Saved ${records.length} marks for ${area}`);
+      toast.success(queued
+        ? `Saved ${records.length} marks for ${area} on this phone. They will be sent when you are online.`
+        : `Saved ${records.length} marks for ${area}`);
       await loadExisting();   // reload so the saved values stay visible
     } catch (e: any) { toast.error(e?.response?.data?.message || 'Could not save'); }
     finally { setSaving(false); }
@@ -282,15 +285,18 @@ export default function AdminEnterMarksPage() {
     if (!records.length) { toast.error('Enter at least one mark (and set each Paper\'s "out of")'); return; }
     setSaving(true);
     try {
-      await apiClient.post('/academic/assessment-results/bulk', { records });
+      const who = learners.find(l => l.id === learnerId);
+      const { queued } = await postOrQueue('/academic/assessment-results/bulk', { records },
+        `marks for ${who ? `${who.firstName} ${who.lastName}` : 'a learner'}`);
       for (const a of areas) {
         if (hasPapers(a)) {
           const lpm = getLearnerPaperMax(a);
           persistPaperMax(a, Number(lpm.p1), Number(lpm.p2));
         }
       }
-      const who = learners.find(l => l.id === learnerId);
-      toast.success(`Saved ${records.length} marks for ${who?.firstName || 'learner'}`);
+      toast.success(queued
+        ? `Saved ${records.length} marks for ${who?.firstName || 'learner'} on this phone. They will be sent when you are online.`
+        : `Saved ${records.length} marks for ${who?.firstName || 'learner'}`);
       await loadExisting();   // reload so the saved values stay visible
     } catch (e: any) { toast.error(e?.response?.data?.message || 'Could not save'); }
     finally { setSaving(false); }
@@ -365,11 +371,41 @@ export default function AdminEnterMarksPage() {
 
   const filteredLearners = learners.filter(l => matchesLearner(l, search));
 
+  // Keep a copy of every class this teacher has (learners, learning areas, paper totals and the
+  // marks already saved for this term's assessments) so the page works with no connection.
+  const [preparing, setPreparing] = useState(false);
+  const prepareOffline = async () => {
+    if (!navigator.onLine) { toast.error('Connect to the internet first, then tap this again.'); return; }
+    setPreparing(true);
+    const t = toast.loading('Keeping a copy of your classes on this phone…');
+    const grades = [...new Set(streams.map(s => s.gradeLevel).filter(Boolean))];
+    const jobs = [
+      ...streams.map(s => cachedGet(`/academic/streams/${s.id}/learners`)),
+      ...grades.flatMap(g => [
+        cachedGet('/academic/subject-paper-config', { gradeLevel: g }),
+        cachedGet('/assessment/learning-areas', { gradeLevel: g }),
+      ]),
+      ...streams.flatMap(s => exams
+        .filter(e => e.term === term && (!e.gradeLevels?.length || e.gradeLevels.includes(s.gradeLevel)))
+        .map(e => cachedGet('/academic/assessment-results/raw', { streamId: s.id, term, examId: e.id }))),
+    ];
+    const results = await Promise.allSettled(jobs);
+    await keepTeacherPages();
+    const fresh = results.filter(r => r.status === 'fulfilled' && !r.value.offline).length;
+    setPreparing(false);
+    if (fresh === jobs.length) toast.success(`Ready. ${streams.length} ${streams.length === 1 ? 'class is' : 'classes are'} kept on this phone for ${term.replace('term_', 'Term ')}.`, { id: t });
+    else toast.error('Some classes could not be copied. Check the connection and try again.', { id: t });
+  };
+
   return (
     <div className="space-y-4 max-w-2xl mx-auto">
       <div className="flex items-center gap-2">
         <Calculator className="text-theme-muted" size={20}/>
         <h1 className="text-lg font-black text-theme-heading">Enter Marks</h1>
+        <button type="button" onClick={prepareOffline} disabled={preparing || !streams.length}
+          className="ml-auto btn-ghost text-xs whitespace-nowrap">
+          {preparing ? <Loader2 size={14} className="animate-spin"/> : <CloudDownload size={14}/>} Get ready for offline
+        </button>
       </div>
       <p className="text-sm text-theme-muted">
         Enter marks for your class. Phone-friendly: one learning area at a time, or one learner at a time.
