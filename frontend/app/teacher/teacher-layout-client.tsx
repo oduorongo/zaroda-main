@@ -13,6 +13,7 @@ import { NotificationBell } from '@/components/NotificationBell';
 import { useTheme } from '@/lib/hooks/useTheme';
 import apiClient from '@/lib/api/client';
 import MobileDrawer from '@/components/ui/MobileDrawer';
+import MobileBottomBar from '@/components/ui/MobileBottomBar';
 import toast from 'react-hot-toast';
 
 // Teacher-only navigation — nothing admin here
@@ -208,6 +209,12 @@ export default function TeacherLayoutClient({ children }: { children: React.Reac
         <main className="flex-1 overflow-y-auto">
           <div className="p-4 sm:p-6 max-w-6xl mx-auto">{children}</div>
         </main>
+        <MobileBottomBar onMenu={() => setSidebarOpen(true)} links={[
+          { href: '/teacher', icon: Home, label: 'Home', active: pathname === '/teacher' },
+          isIndividualAccount(user?.accountType)
+            ? { href: '/teacher/records', icon: Sparkles, label: 'Records', active: isActive('/teacher/records') }
+            : { href: '/teacher/enter-marks', icon: BarChart3, label: 'Enter marks', active: isActive('/teacher/enter-marks') },
+        ]}/>
       </div>
       {showShare && <ShareZaroda onClose={() => setShowShare(false)} />}
     </div>

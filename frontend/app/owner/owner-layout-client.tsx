@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { LayoutDashboard, Building2, Activity, Megaphone, GraduationCap, ShieldCheck, LogOut, BookOpen, Menu, X, Sun, Moon, Receipt, Quote, KeyRound } from 'lucide-react';
 import { useAuth } from '@/lib/hooks/useAuth';
 import { useTheme } from '@/lib/hooks/useTheme';
+import MobileBottomBar from '@/components/ui/MobileBottomBar';
 
 const NAV = [
   { href: '/owner',               label: 'Overview',      icon: LayoutDashboard, exact: true },
@@ -101,6 +102,9 @@ export default function OwnerLayoutClient({ children }: { children: React.ReactN
       <main className="lg:ml-60 min-w-0">
         {children}
       </main>
+      <MobileBottomBar className="sticky bottom-0 z-30" onMenu={() => setOpen(true)} links={[
+        { href: '/owner', icon: LayoutDashboard, label: 'Home', active: pathname === '/owner' },
+      ]}/>
     </div>
   );
 }
