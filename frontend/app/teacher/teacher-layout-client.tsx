@@ -14,6 +14,7 @@ import { useTheme } from '@/lib/hooks/useTheme';
 import apiClient from '@/lib/api/client';
 import MobileDrawer from '@/components/ui/MobileDrawer';
 import MobileBottomBar from '@/components/ui/MobileBottomBar';
+import OfflineStatus from '@/components/OfflineStatus';
 import toast from 'react-hot-toast';
 
 // Teacher-only navigation — nothing admin here
@@ -207,7 +208,7 @@ export default function TeacherLayoutClient({ children }: { children: React.Reac
           </div>
         </header>
         <main className="flex-1 overflow-y-auto">
-          <div className="p-4 sm:p-6 max-w-6xl mx-auto">{children}</div>
+          <div className="p-4 sm:p-6 max-w-6xl mx-auto"><OfflineStatus/>{children}</div>
         </main>
         <MobileBottomBar onMenu={() => setSidebarOpen(true)} links={[
           { href: '/teacher', icon: Home, label: 'Home', active: pathname === '/teacher' },
