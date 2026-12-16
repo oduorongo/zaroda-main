@@ -23,6 +23,7 @@ import { CatModule }                from './modules/cat/cat.module';
 import { BillingModule }            from './modules/billing/billing.module';
 import { SalesSyncModule }          from './modules/sales-sync/sales-sync.module';
 import { ComplianceModule }         from './modules/compliance/compliance.module';
+import { BackupModule }             from './modules/backup/backup.module';
 import { PiiAuditInterceptor }      from './common/pii-audit';
 
 @Module({
@@ -95,6 +96,7 @@ import { PiiAuditInterceptor }      from './common/pii-audit';
     BillingModule,
     SalesSyncModule,
     ComplianceModule,
+    BackupModule,
   ],
   // Global so any controller can opt a route into the PII access trail with
   // @AuditPii() alone. It is inert on routes that carry no such decorator.

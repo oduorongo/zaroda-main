@@ -6,6 +6,7 @@ import { School, Palette, Save, Loader2, Share2, Copy } from 'lucide-react';
 import apiClient from '@/lib/api/client';
 import { useAuth } from '@/lib/hooks/useAuth';
 import toast from 'react-hot-toast';
+import SchoolBackupCard, { BACKUP_ROLES } from '@/components/SchoolBackupCard';
 
 function SettingsPage() {
   const { user } = useAuth();
@@ -233,6 +234,8 @@ function SettingsPage() {
           </button>
         </div>
       </form>
+
+      {BACKUP_ROLES.includes(user?.role || '') && <SchoolBackupCard/>}
 
       {/* Refer ZARODA SMS — share link for other schools/teachers */}
       <div className="card p-5">
