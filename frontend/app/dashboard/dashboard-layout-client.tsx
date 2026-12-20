@@ -5,7 +5,7 @@ import Link from 'next/link';
 import {
   Home, BookOpen, DollarSign, MessageSquare, FileText,
   Library, Settings, HelpCircle, LogOut, Share2,
-  Menu, X, ChevronRight, Users,
+  X, ChevronRight, Users,
   GraduationCap, Heart, Backpack, Sun, Moon, ArrowLeft, TrendingUp,
   Bus, BookMarked, ExternalLink, ShieldCheck, Receipt, KeyRound,
 } from 'lucide-react';
@@ -292,8 +292,8 @@ export default function DashboardLayoutClient({ children }: { children: React.Re
         <header className="no-print flex-shrink-0 h-14 px-4 flex items-center justify-between bg-surface border-theme" style={{ borderBottom: '2px solid #d4af37' }}>
           <div className="flex items-center gap-3">
             <button onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-1.5 rounded-lg text-theme-heading hover:bg-surface-2">
-              <Menu size={20}/>
+              className="lg:hidden px-2 py-1.5 rounded-lg text-sm font-semibold text-theme-heading hover:bg-surface-2">
+              Menu
             </button>
             {/* Back — shown on every page except the dashboard root */}
             {pathname !== '/dashboard' && (

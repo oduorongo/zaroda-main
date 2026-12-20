@@ -4,7 +4,7 @@ import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
 import {
   Home, CheckSquare, BarChart3, Calendar, BookOpen, Users,
-  Sparkles, Menu, X, LogOut, Sun, Moon, UserPlus, ClipboardCheck, ClipboardList, FileText, ListChecks, ArrowLeft, Share2, TrendingUp,
+  Sparkles, X, LogOut, Sun, Moon, UserPlus, ClipboardCheck, ClipboardList, FileText, ListChecks, ArrowLeft, Share2, TrendingUp,
   DollarSign, KeyRound, Award,
 } from 'lucide-react';
 import { useAuth, isTeacher, isIndividualAccount } from '@/lib/hooks/useAuth';
@@ -187,7 +187,7 @@ export default function TeacherLayoutClient({ children }: { children: React.Reac
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
         <header className="no-print flex-shrink-0 h-14 px-4 flex items-center justify-between bg-surface" style={{ borderBottom: '2px solid #d4af37' }}>
           <div className="flex items-center gap-3">
-            <button onClick={() => setSidebarOpen(true)} className="lg:hidden p-1.5 rounded-lg text-theme-heading hover:bg-surface-2"><Menu size={20}/></button>
+            <button onClick={() => setSidebarOpen(true)} className="lg:hidden px-2 py-1.5 rounded-lg text-sm font-semibold text-theme-heading hover:bg-surface-2">Menu</button>
             {pathname !== '/teacher' && (
               <button onClick={() => router.back()} title="Back" aria-label="Back"
                 className="flex items-center gap-1 p-1.5 rounded-lg text-theme-muted hover:bg-surface-2 hover:text-theme-heading transition-colors">

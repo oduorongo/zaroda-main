@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { createPortal } from 'react-dom';
-import { Menu, KeyRound, LogOut, Sun, Moon, X, type LucideIcon } from 'lucide-react';
+import { LayoutGrid, KeyRound, LogOut, Sun, Moon, X, type LucideIcon } from 'lucide-react';
 import { useAuth } from '@/lib/hooks/useAuth';
 import { useTheme } from '@/lib/hooks/useTheme';
 
@@ -45,7 +45,7 @@ export default function MobileBottomBar({ links, onMenu, className = '' }: {
           Profile
         </button>
         <button onClick={onMenu} className={tab} style={{ color: 'rgba(255,255,255,0.75)' }}>
-          <Menu size={20}/>Menu
+          <LayoutGrid size={20}/>Menu
         </button>
       </nav>
 
