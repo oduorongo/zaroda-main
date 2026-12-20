@@ -4,7 +4,7 @@
 import { useState, useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { LayoutDashboard, Building2, Activity, Megaphone, GraduationCap, ShieldCheck, LogOut, BookOpen, Menu, X, Sun, Moon, Receipt, Quote, KeyRound } from 'lucide-react';
+import { LayoutDashboard, Building2, Activity, Megaphone, GraduationCap, ShieldCheck, LogOut, BookOpen, X, Sun, Moon, Receipt, Quote, KeyRound } from 'lucide-react';
 import { useAuth } from '@/lib/hooks/useAuth';
 import { useTheme } from '@/lib/hooks/useTheme';
 import MobileBottomBar from '@/components/ui/MobileBottomBar';
@@ -42,7 +42,7 @@ export default function OwnerLayoutClient({ children }: { children: React.ReactN
     <div className="min-h-screen bg-surface-2">
       {/* Mobile top bar */}
       <div className="lg:hidden sticky top-0 z-40 flex items-center gap-2 bg-[#1a2e5a] text-white px-4 py-3" style={{ borderBottom: '2px solid #d4af37' }}>
-        <button onClick={() => setOpen(true)} aria-label="Open menu"><Menu size={22}/></button>
+        <button onClick={() => setOpen(true)} className="px-2 py-1 text-sm font-semibold">Menu</button>
         <span className="font-black text-sm">ZARODA Owner</span>
       </div>
 
