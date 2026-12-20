@@ -16,7 +16,6 @@ import { ShareZaroda } from '@/components/ShareZaroda';
 import { NotificationBell } from '@/components/NotificationBell';
 import { SubscriptionNotice, BILLING_ROLES } from '@/components/SubscriptionNotice';
 import MobileDrawer from '@/components/ui/MobileDrawer';
-import MobileBottomBar from '@/components/ui/MobileBottomBar';
 import clsx from 'clsx';
 import toast from 'react-hot-toast';
 
@@ -334,9 +333,6 @@ export default function DashboardLayoutClient({ children }: { children: React.Re
             {children}
           </div>
         </main>
-        <MobileBottomBar onMenu={() => setSidebarOpen(true)} links={[
-          { href: homePathForRole(user.role), icon: Home, label: 'Home', active: pathname === homePathForRole(user.role) },
-        ]}/>
       </div>
       {showShare && <ShareZaroda onClose={() => setShowShare(false)} />}
     </div>
